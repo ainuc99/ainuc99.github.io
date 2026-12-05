@@ -21,28 +21,13 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
-<body class="body-2">
-    <!-- Tech Page Loader -->
-    <div id="page-loader" class="page-loader">
-        <div class="loader-container">
-            <div class="loader-content">
-                <!-- Advanced Tech Spinner Only -->
-                <div class="loader-spinner">
-                    <div class="spinner-ring">
-                        <div></div>
-                    </div>
-                </div>
+<body class="body-3">
 
-                <!-- Advanced Progress Bar -->
-                <div class="loader-progress">
-                    <div class="progress-bar"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Tech Page Loader -->
+    <include src="widgets/page-loader.html"></include>    
 
     <!-- Header -->
-    <include src="inc/header.tpl.html"></include>
+    <include src="widgets/header.html"></include>
 
     <!-- Page Header Section -->
     <section class="page-header">
@@ -113,7 +98,7 @@
                                 玩转云固件，你必须了解的基本信息和需要具备的基本知识。
                             </p>
                             <div class="blog-footer">
-                                <a href="article.html" class="read-more">
+                                <a href="getting-started-0.html" class="read-more">
                                     开始阅读
                                     <svg>
                                         <use xlink:href="#arrow-right"></use>
@@ -129,7 +114,7 @@
                                 </div>
                             </div>
                         </div>
-                        <a class="overlay-link" href="article.html"></a>
+                        <a class="overlay-link" href="getting-started-0.html"></a>
                     </article>
 
                     <!-- Blog Post 2 -->
@@ -148,7 +133,7 @@
                                 to protect user data and ensure app integrity.
                             </p>
                             <div class="blog-footer">
-                                <a href="article.html" class="read-more">
+                                <a href="getting-started-1.html" class="read-more">
                                     开始阅读
                                     <svg>
                                         <use xlink:href="#arrow-right"></use>
@@ -164,7 +149,7 @@
                                 </div>
                             </div>
                         </div>
-                        <a class="overlay-link" href="article.html"></a>
+                        <a class="overlay-link" href="getting-started-1.html"></a>
                     </article>
 
                     <!-- Blog Post 3 -->
@@ -183,7 +168,7 @@
                                 to the cloud with minimal downtime and maximum efficiency.
                             </p>
                             <div class="blog-footer">
-                                <a href="article.html" class="read-more">
+                                <a href="getting-started-2.html" class="read-more">
                                     开始阅读
                                     <svg>
                                         <use xlink:href="#arrow-right"></use>
@@ -199,7 +184,7 @@
                                 </div>
                             </div>
                         </div>
-                        <a class="overlay-link" href="article.html"></a>
+                        <a class="overlay-link" href="getting-started-2.html"></a>
                     </article>
 
                     <!-- Blog Post 1 -->
@@ -312,14 +297,10 @@
     </div>
 
     <!-- Footer -->
-    <include src="inc/footer.tpl.html"></include>
+    <include src="widgets/footer.html"></include>
 
     <!-- Scroll to Top Button -->
-    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
-        <svg viewBox="0 0 24 24">
-            <path d="M7 14l5-5 5 5z" />
-        </svg>
-    </button>
+    <include src="widgets/scroller.html"></include>
 
     <!-- JavaScript -->
     <script src="assets/lib/aos/aos.js"></script>

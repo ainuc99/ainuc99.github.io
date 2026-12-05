@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>入门指南 | 云固件</title>
+    <meta name="description" content="云固件入门指南，帮助用户快速了解和使用云固件。">
+    <meta name="keywords" content="云固件, 入门指南, 避坑指南, UEFI, 启动U盘, 云固件镜像">
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/ico-01.png">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/aos.css">
+    <link rel="stylesheet" href="assets/css/universal-slider.css">
+    <link rel="stylesheet" href="assets/css/hover3d-effects.css">
+    <link rel="stylesheet" href="assets/css/auto-progress-bar.css">
+
+    <!-- General CSS files -->
+    <link rel="stylesheet" href="assets/css/globals.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="body-2">
+    <canvas id="meteorShowerCanvas" class="meteorShowerCanvas"></canvas>
+
+    <!-- Tech Page Loader -->
+    <include src="widgets/page-loader.html"></include>
+
+    <!-- Header -->
+    <include src="widgets/header.html"></include>
+
+    <!-- Hero -->
+    <section class="page-header flex-column-center p-3">
+        <div class="page-header-content">
+            <div class="hero-info pt-7 pb-5">
+                <div class="hero-info-content flex-column-center pb-5">
+                    <h2 class="text-white heading-hero text-shadow" data-aos="fade-down" data-aos-duration="800"
+                        data-aos-delay="100">
+                        云固件入门指南（避坑指南）
+                    </h2>
+
+                    <p class="hero-sub-text text-white text-shadow--strong" data-aos="fade-up" data-aos-duration="600"
+                        data-aos-delay="500">
+                        抛弃常规想法，跟着教程认真完成第一次启动U盘实践。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Main 1 -->
+    <div class="main d-flex-center pt-8 pb-8">
+        <!-- Main Content -->
+        <div class="container main-content">
+            <!-- Beginners Guide section -->
+            <div class="privacy-page">
+                <!-- Content Section -->
+                <div class="privacy-content section">
+                    <div class="container">
+                        <div class="d-flex gap-4">
+                            <!-- Sidebar -->
+                            <aside class="privacy-sidebar" data-aos="fade-right" data-aos-duration="600"
+                                data-aos-delay="100">
+                                <div class="sidebar-sticky">
+                                    <h3 class="font-semibold mb-3">目录</h3>
+                                    <ul class="sidebar-menu">
+                                        <li><a href="#self-awareness" class="sidebar-link">自我认知</a></li>
+                                        <li><a href="#basics" class="sidebar-link">基本知识</a></li>
+                                        <li><a href="#preparation" class="sidebar-link">前提准备</a></li>
+                                        <li><a href="#practice" class="sidebar-link">入门实践</a></li>
+                                        <li><a href="#faq" class="sidebar-link">常见问题</a></li>
+                                    </ul>
+                                </div>
+                            </aside>
+
+                            <!-- Main Content -->
+                            <div class="privacy-main" data-aos="fade-left" data-aos-duration="600" data-aos-delay="200">
+
+                                <section id="overview" class="privacy-section" data-aos="fade-up"
+                                    data-aos-duration="600" data-aos-delay="100">
+
+                                    <p class="mb-3">首先感谢您关注云固件！</p>
+                                    <p class="mb-3">云固件是一种创新性的想法和实践，您需要抛弃常规想法来理解和学习。在云固件实践上，传统经验会是最大的障碍，尤其当您掌握的传统经验还不是那么透彻的时候，最容易撞墙和打脸。</p>
+                                    <div class="warning-box" data-aos="zoom-in" data-aos-duration="600"
+                                        data-aos-delay="200">
+                                        <p class="font-semibold">注意：</p>
+                                        <p>以下内容全是干货，没有废话，没有读懂请反复阅读和理解。</p>
+                                    </div>
+                                </section>
+
+                                <!-- Section 1: Self Awareness -->
+                                <section id="self-awareness" class="privacy-section" data-aos="fade-up"
+                                    data-aos-duration="600" data-aos-delay="100">
+                                    <h2 class="section-title font-bold">1. 自我认知</h2>
+                                    <p class="mb-3">云固件在推广过程中，遇到的用户和爱好者形形色色。最初，在知乎上发布文章时，我想过把阅读者按照掌握知识和实践能力的不同分成小白（L1）、普通（L2）、专业（L3）三个级别。后来，还是觉得这样划分三六九等有些不妥。目前看来，还是需要让用户自我认知一下自己的能力。</p>
+                                    <p class="mb-3">云固件实践中最容易出错的人群分成两种。</p>
+                                    <p class="mb-3">第一种是彻底的小白，他们遇到的问题是基础知识匮乏，无法判断、无法入手，前期需要大量协助，后期执行起来会比较顺利，这类人群对自己认知通常定位准确，所以能够认真按照教程来学习和实践。</p>
+                                    <p class="mb-3">第二种是“自认为的”专业选手，他们遇到的问题是过度自信，不会认真看教程、反复研究教程，同时在产生问题后，盲目的认为自己操作没问题而是软件有问题。这类人群通常也是非常不友善的。</p>
+                                    <p class="mb-3">云固件作为自主开发的软件，存在缺陷和不足是必然的，但是能够从实验室产品走向公众，自然是经历了很多验证的。</p>
+                                    <p class="mb-3">入手云固件之前，请各位爱好者自我审视一下，是否真有兴趣和需求去使用云固件，阅读教程和上手实践是否能够做到认真和仔细。</p>
+                                    
+                                </section>
+
+                                <!-- Section 2: Basic Knowledge -->
+                                <section id="basics" class="privacy-section" data-aos="fade-up"
+                                    data-aos-duration="600" data-aos-delay="200">
+                                    <h2 class="section-title font-bold">2. 基本知识</h2>
+                                    <p class="mb-3">云固件是一项新技术，暂时无法做到彻底傻瓜化，很多操作实践是需要一点点基础计算机知识的。同时，手动操作，更容易让人有成就感，同时也更容易理解技术本身。故此，云固件的实践采用了手动的方式。</p>
+                                    <p class="mb-3">需要了解的基础知识：</p>
+                                    <ul class="privacy-list">
+                                        <li>熟悉计算机的基本常识，了解什么是文件</li>
+                                        <li>Windows系统下复制文件、解压缩文件</li>
+                                        <li>会使用简单文本编辑器比如记事本编辑文本文件内容</li>
+                                        <li>了解计算机存储设备比如硬盘和U盘，能够理解存储设备之间的差别</li>
+                                        <li>在Windows系统下能够掌握鼠标的选择、拖拽、点击等等名词和对应的操作</li>
+                                        <li>能够对照说明调整BIOS参数和选择启动设备</li>
+                                    </ul>
+
+                                    <div class="info-box" data-aos="zoom-in" data-aos-duration="600"
+                                        data-aos-delay="300">
+                                        <p class="font-semibold">提示：</p>
+                                        <p>掌握以上基础知识就足以开始学习和使用云固件了。</p>
+                                    </div>
+                                </section>
+
+                                <!-- Section 3: Preparation -->
+                                <section id="preparation" class="privacy-section" data-aos="fade-up"
+                                    data-aos-duration="600" data-aos-delay="300">
+                                    <h2 class="section-title font-bold">3. 前提准备</h2>
+                                    <p class="mb-3">测试云固件需要一枚U盘和一台计算机。</p>
+                                    <p class="mb-3">云固件是UEFI程序，因此实验计算机要求使用UEFI的固件。通常2010年之后的计算机都是UEFI固件，但由于早期的UEFI固件问题比较多，所以建议使用2015年之后的计算机。</p>
+                                    <p class="mb-3">2010~2015年之间的计算机，动手能力强的爱好者可以试用，出现问题比较多。</p>
+                                    <p class="mb-3">云固件入门建议使用U盘。云固件是一个特殊引导程序，程序本身也不大，普通USB 2.0接口也是可以的。</p>
+
+                                    <div class="warning-box" data-aos="zoom-in" data-aos-duration="600"
+                                        data-aos-delay="400">
+                                        <p class="font-semibold">注意：</p>
+                                        <p>请优先选用2015年之后、采用UEFI固件的计算机进行实践，早期UEFI固件的兼容性问题较多。</p>
+                                    </div>
+                                </section>
+
+                                <!-- Section 4: Practice -->
+                                <section id="practice" class="privacy-section" data-aos="fade-up"
+                                    data-aos-duration="600" data-aos-delay="400">
+                                    <h2 class="section-title font-bold">4. 入门实践</h2>
+                                    <p class="mb-3">云固件和云固件镜像通过微信公众号“云固件”来发布内容，因此云固件主程序和镜像文件都可以通过公众号来获得。</p>
+                                    <p class="mb-3">云固件没有网站，一是前置条件比较多，二是缺少制作精力和维护能力，所以短期内不会有网站，也不会做网站。</p>
+                                    <p class="mb-3">云固件主程序和镜像保存在三家网盘，分布是百度网盘、夸克网盘、123云盘，已经能够满足绝大多数用户下载需求，其他网盘实在无力再维护资源更新，也请大家不要再索取了。</p>
+                                    <p class="mb-3">网盘的链接对公众号文章来说非常不友好，经过实践，目前采用如下二维码形式发布，在微信生态下是最简单、最方便的形式。</p>
+                                    <p class="mb-3">不管是微信手机端，还是PC端，都是可以直接自动扫描打开网盘链接的，不需要再手动复制网盘链接，还要索取网盘链接的阅读者可以学习一下如何识别微信二维码。</p>
+                                    <p class="mb-3">网盘上分享的云固件主程序和云固件镜像，通常都使用文件夹分门别类的整理好了，文件夹有文件夹的用处，使用时保持网盘分享的文件夹形式，切勿任意更改，修改后就无法和教程对照了。</p>
+                                    <p class="mb-3">云固件支持四种部署模式，安装到U盘的外置模式是最适合入门的。即使你是专家级别选手，也请先做一次启动U盘，体验之后再考虑其他模式。同时，这枚启动U盘也是后面出现问题后的救星。</p>
+
+                                    <div class="warning-box" data-aos="zoom-in" data-aos-duration="600"
+                                        data-aos-delay="500">
+                                        <p class="font-semibold">重要提示：</p>
+                                        <p>实践的计算机，操作上尽管是无损的，也不会破坏现有数据，但还是强烈建议提前保存好重要数据，避免无意操作损坏重要数据。</p>
+                                    </div>
+                                </section>
+
+                                <!-- Section 5: FAQ -->
+                                <section id="faq" class="privacy-section" data-aos="fade-up" data-aos-duration="600"
+                                    data-aos-delay="600">
+                                    <h2 class="section-title font-bold">5. 常见问题</h2>
+                                    <p class="mb-3">云固件运行在BIOS固件层级，很多日常用不到的程序细节会在这里显现，以下是最容易踩坑的几类问题。</p>
+
+                                    <h3 class="subsection-title font-semibold">5.1 镜像必须部署在硬盘上</h3>
+                                    <p class="mb-3">云固件支持U盘启动。但是，运行的镜像除了Win PE这样的ISO镜像部署在U盘上以外，其他镜像必须部署在硬盘上。这个错误，是最常见错误。</p>
+
+                                    <h3 class="subsection-title font-semibold">5.2 部署模式的存储设备限制</h3>
+                                    <p class="mb-3">四种模式中，仅有移动模式下，云固件镜像可以部署到移动硬盘、移动固态硬盘、固态U盘里面。其他模式下，云固件镜像都是部署到内置硬盘里面的。</p>
+
+                                    <h3 class="subsection-title font-semibold">5.3 务必采用GPT分区模式</h3>
+                                    <p class="mb-3">云固件是UEFI程序，通常对应的硬盘分区模式是GPT分区模式，传统的MBR分区模式不建议使用，同时MBR的扩展分区模式对云固件扫描镜像文件还会产生干扰，所以务必采用GPT分区模式。</p>
+                                </section>
+
+                                <!-- Section 5: FAQ (continued) -->
+                                <section id="faq-storage" class="privacy-section" data-aos="fade-up"
+                                    data-aos-duration="600" data-aos-delay="700">
+                                    <h3 class="subsection-title font-semibold">5.4 分区文件格式</h3>
+                                    <p class="mb-3">文件分区格式目前支持exFAT和NTFS两种，只有U盘才选用exFAT格式，其他设备都选择NTFS格式，包括Linux镜像存储也是选择NTFS格式。</p>
+
+                                    <h3 class="subsection-title font-semibold">5.5 避免中文文件名和中文文件夹</h3>
+                                    <p class="mb-3">云固件在启动过程中，会扫描所有硬盘分区下的镜像文件和镜像文件夹。目前采用的第三方开源驱动对中文支持不甚理想，所以专门存储镜像文件的分区VDs不要出现中文文件名和中文文件夹。如果有可能，尽量使用一个独立的分区来保存镜像。</p>
+
+                                    <h3 class="subsection-title font-semibold">5.6 两层配置文件管理镜像文件</h3>
+                                    <p class="mb-3">云固件使用两层的配置文件来管理镜像文件。配置文件采用纯文本文件的形式，方便用户修改。但修改，也需要遵循配置文件规则，不要自以为是，程序是死的，只能按照规则读取和识别。</p>
+                                </section>
+
+                                <!-- Section 5: FAQ (continued) -->
+                                <section id="faq-naming" class="privacy-section" data-aos="fade-up"
+                                    data-aos-duration="600" data-aos-delay="800">
+                                    <h3 class="subsection-title font-semibold">5.7 镜像文件和文件夹的命名规则</h3>
+                                    <p class="mb-3">镜像文件和镜像文件夹的命名是有规则的，只支持大小写字母、数字、“-”，其他字符或者特殊符号都不支持。这个约定是为了支持不同操作系统以及不同版本操作系统，也是实践经验。我踩过的坑，大家就不要再陷进去了。</p>
+
+                                    <h3 class="subsection-title font-semibold">5.8 BIOS固件兼容性问题</h3>
+                                    <p class="mb-3">云固件运行在BIOS固件层级，这个层级绝大多数用户不太了解，算一个黑盒子，但这些都是软件程序。由于日常不会使用，所以此处的软件缺陷很难暴露出来。但是云固件运行在这个级别，所以之前看不到的错误就显现出来了，所以云固件运行上会出现各种意料不到的问题，这些都是属于兼容性问题。比如，台湾Insyde公司的bios问题比较多，使用这家公司BIOS的台式机和笔记本很多，所以出现的兼容性问题就很多。当各种人为错误都排除后，可以看看是否是这里隐藏的问题。</p>
+                                </section>
+
+                                <!-- Section 5: FAQ (continued) -->
+                                <section id="faq-community" class="privacy-section" data-aos="fade-up"
+                                    data-aos-duration="600" data-aos-delay="900">
+                                    <div class="info-box" data-aos="zoom-in" data-aos-duration="600"
+                                        data-aos-delay="900">
+                                        <p class="font-semibold">交流渠道：</p>
+                                        <p>云固件提供了交流群，有问题可以加入交流群讨论。</p>
+                                    </div>
+                                </section>
+
+                                <!-- Footer Note -->
+                                <div class="privacy-footer" data-aos="fade-up" data-aos-duration="600"
+                                    data-aos-delay="100">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                                        <p class="text-muted">本页面内容摘自《云固件入门指南（避坑指南）》，建议在动手实践前反复阅读和理解。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <include src="widgets/footer.html"></include>
+
+    <!-- Scroll to Top Button -->
+    <include src="widgets/scroller.html"></include>
+
+    <!-- JavaScript -->
+    <script src="assets/lib/aos/aos.js"></script>
+    <script src="assets/lib/hover3dBgEffects/hover3d-bg-effects.js"></script>
+
+    <script src="assets/js/custom-isotope.js"></script>
+    <script src="assets/js/testimonials.js"></script>
+    <script src="assets/js/meteor-shower-effect.js"></script>
+    <script src="assets/js/auto-progress-bar.js"></script>
+    <script src="assets/js/animate-counters.js"></script>
+    <script src="assets/js/universal-slider.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
