@@ -8,83 +8,11 @@
         <h2 class="heading-lg">支持的操作系统</h2>
     </div>
     <div class="services-grid">
-        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
-            <div class="service-icon">
-                <svg>
-                    <use xlink:href="#monitor-code"></use>
-                </svg>
-            </div>
-            <div class="service-description">
-                <h4>Windows 7</h4>
-                <p>支持Windows 7旗舰版和企业版,使用VHD镜像格式,支持差分启动</p>
-            </div>
-            <!--a class="overlay-link" href="javascript:void(0)"></a-->
-        </div>
-
-        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-icon">
-                <svg>
-                    <use xlink:href="#phone"></use>
-                </svg>
-            </div>
-            <div class="service-description">
-                <h4>Windows 8 ~ 11</h4>
-                <p>支持8~11全系列所有版本,推荐使用VHDx格式,支持启动前差分,支持移动模式</p>
-            </div>
-            <!--a class="overlay-link" href="javascript:void(0)"></a-->
-        </div>
-
-        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-icon">
-                <svg>
-                    <use xlink:href="#database-2"></use>
-                </svg>
-            </div>
-            <div class="service-description">
-                <h4>国产操作系统</h4>
-                <p>支持银河麒麟,UOS统信,中科方德等国产系统的x86版本<br />其他架构后续将会支持</p>
-            </div>
-            <!--a class="overlay-link" href="javascript:void(0)"></a-->
-        </div>
-
-        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-icon">
-                <svg>
-                    <use xlink:href="#cloud-iot-2"></use>
-                </svg>
-            </div>
-            <div class="service-description">
-                <h4>RedHat系Linux</h4>
-                <p>支持基于dracut的initrd脚本模式,包括Fedora,CentOS,Rocky等发行版,使用自研内核支持VHDx格式</p>
-            </div>
-            <!--a class="overlay-link" href="javascript:void(0)"></a-->
-        </div>
-
-        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
-            <div class="service-icon">
-                <svg>
-                    <use xlink:href="#seo-monitor"></use>
-                </svg>
-            </div>
-            <div class="service-description">
-                <h4>Debian系Linux</h4>
-                <p>支持基于mkinitramfs的Debian及其衍生发行版,包括Ubuntu衍生版和LinuxMint,使用自研内核支持VHDx格式</p>
-            </div>
-            <!--a class="overlay-link" href="javascript:void(0)"></a-->
-        </div>
-
-        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-icon">
-                <svg>
-                    <use xlink:href="#vector-nodes-6"></use>
-                </svg>
-            </div>
-            <div class="service-description">
-                <h4>Arch系Linux</h4>
-                <p>支持基于mkinitcpio的Arch Linux及其衍生发行版,使用自研内核支持VHDx格式</p>
-            </div>
-            <!--a class="overlay-link" href="javascript:void(0)"></a-->
-        </div>
-
+        <include src="widgets/card-os-win7.html"></include>
+        <include src="widgets/card-os-win10.html"></include>
+        <include src="widgets/card-os-china.html"></include>
+        <include src="widgets/card-os-redhat.html"></include>
+        <include src="widgets/card-os-debian.html"></include>
+        <include src="widgets/card-os-arch.html"></include>
     </div>
 </section>
