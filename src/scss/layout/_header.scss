@@ -445,17 +445,38 @@
   }
 
   &.header-scrolled {
-    background-color: var(--color-surface);
-    @include mix.box-shadow(v.$box-shadow);
+    background-image: linear-gradient(rgba(v.$primary-dark, 0.7), rgba(v.$primary-dark, 0.9));
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    @include mix.box-shadow(0 4px 20px rgba(0, 0, 0, 0.25));
     @include mix.transition(all 0.4s);
 
+    .navbar:hover {
+      @include mix.box-shadow(none);
+    }
+
     .mobile-menu-toggle .hamburger-line {
-      background-color: var(--menu-icon-color);
+      background-color: v.$white;
+    }
+
+    .actions .theme-switcher .theme-toggle-btn {
+      background-color: rgba(v.$white, 0.08);
+      border-color: rgba(v.$white, 0.35);
+
+      svg {
+        color: v.$white;
+      }
+
+      &:hover {
+        border-color: v.$primary-light;
+      }
     }
 
     .navbar .nav-menu .nav-link {
       @include mix.respond-to-min('md-c') {
-        color: var(--color-text-primary);
+        color: v.$white;
       }
 
       @include mix.respond-to-max('md-c') {
@@ -463,13 +484,13 @@
       }
 
       &:hover, &.active {
-        color: v.$primary;
+        color: v.$primary-light;
       }
     }
 
     .navbar .nav-menu .dropdown .dropdown-toggle {
       @include mix.respond-to-min('md-c') {
-        color: var(--color-text-primary);
+        color: v.$white;
       }
 
       @include mix.respond-to-max('md-c') {
@@ -477,8 +498,42 @@
       }
 
       &:hover {
-        color: v.$primary;
+        color: v.$primary-light;
       }
     }
   }
+}
+
+// Align the scrolled header background with each page's fixed body background
+body.body-1 .header.header-scrolled {
+  background-color: var(--color-background);
+  background-image:
+    linear-gradient(rgba(v.$primary-dark, 0.7), rgba(v.$primary-dark, 0.9)),
+    url('../images/backgrounds/hand-ia-bgremove.png');
+  background-size: auto, contain;
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center, left center;
+  background-attachment: fixed, fixed;
+}
+
+body.body-2 .header.header-scrolled {
+  background-color: var(--color-background);
+  background-image:
+    linear-gradient(rgba(v.$primary-dark, 0.7), rgba(v.$primary-dark, 0.9)),
+    url('../images/backgrounds/geometry-tech.png');
+  background-size: auto, cover;
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center, center center;
+  background-attachment: fixed, fixed;
+}
+
+body.body-3 .header.header-scrolled {
+  background-color: var(--color-background);
+  background-image:
+    linear-gradient(rgba(v.$primary-dark, 0.7), rgba(v.$primary-dark, 0.9)),
+    url('../images/backgrounds/line-tech.png');
+  background-size: auto, cover;
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center, center center;
+  background-attachment: fixed, fixed;
 }

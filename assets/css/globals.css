@@ -10239,6 +10239,16 @@ body.loaded {
 .header .actions .theme-switcher .dark-mode .sun-icon {
   display: none;
 }
+.header.header-scrolled .actions .theme-switcher .theme-toggle-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.header.header-scrolled .actions .theme-switcher .theme-toggle-btn svg {
+  color: #ffffff;
+}
+.header.header-scrolled .actions .theme-switcher .theme-toggle-btn:hover {
+  border-color: #64b5f6;
+}
 .header .actions .btn-get-quotes {
   white-space: nowrap;
   z-index: 1001;
@@ -10351,22 +10361,55 @@ body.loaded {
   transition: all 0.4s;
 }
 .header.header-scrolled {
-  background-color: var(--color-surface);
-  -webkit-box-shadow: 0 0 20px rgba(116, 116, 116, 0.1);
-  -moz-box-shadow: 0 0 20px rgba(116, 116, 116, 0.1);
-  box-shadow: 0 0 20px rgba(116, 116, 116, 0.1);
+  background-image: linear-gradient(rgba(7, 32, 102, 0.7), rgba(7, 32, 102, 0.9));
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  -webkit-box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  -moz-box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
   -webkit-transition: all 0.4s;
   -moz-transition: all 0.4s;
   -ms-transition: all 0.4s;
   -o-transition: all 0.4s;
   transition: all 0.4s;
 }
+body.body-1 .header.header-scrolled {
+  background-color: var(--color-background);
+  background-image: linear-gradient(rgba(7, 32, 102, 0.7), rgba(7, 32, 102, 0.9)), url("../images/backgrounds/hand-ia-bgremove.png");
+  background-size: auto, contain;
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center, left center;
+  background-attachment: fixed, fixed;
+}
+body.body-2 .header.header-scrolled {
+  background-color: var(--color-background);
+  background-image: linear-gradient(rgba(7, 32, 102, 0.7), rgba(7, 32, 102, 0.9)), url("../images/backgrounds/geometry-tech.png");
+  background-size: auto, cover;
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center, center center;
+  background-attachment: fixed, fixed;
+}
+body.body-3 .header.header-scrolled {
+  background-color: var(--color-background);
+  background-image: linear-gradient(rgba(7, 32, 102, 0.7), rgba(7, 32, 102, 0.9)), url("../images/backgrounds/line-tech.png");
+  background-size: auto, cover;
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center, center center;
+  background-attachment: fixed, fixed;
+}
+.header.header-scrolled .navbar:hover {
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+}
 .header.header-scrolled .mobile-menu-toggle .hamburger-line {
-  background-color: var(--menu-icon-color);
+  background-color: #ffffff;
 }
 @media (min-width: 1025px) {
   .header.header-scrolled .navbar .nav-menu .nav-link {
-    color: var(--color-text-primary);
+    color: #ffffff;
   }
 }
 @media (max-width: 1025px) {
@@ -10375,11 +10418,11 @@ body.loaded {
   }
 }
 .header.header-scrolled .navbar .nav-menu .nav-link:hover, .header.header-scrolled .navbar .nav-menu .nav-link.active {
-  color: #1e88e5;
+  color: #64b5f6;
 }
 @media (min-width: 1025px) {
   .header.header-scrolled .navbar .nav-menu .dropdown .dropdown-toggle {
-    color: var(--color-text-primary);
+    color: #ffffff;
   }
 }
 @media (max-width: 1025px) {
@@ -10388,7 +10431,7 @@ body.loaded {
   }
 }
 .header.header-scrolled .navbar .nav-menu .dropdown .dropdown-toggle:hover {
-  color: #1e88e5;
+  color: #64b5f6;
 }
 
 /*
