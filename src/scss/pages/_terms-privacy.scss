@@ -368,3 +368,30 @@ html {
   background-color: v.$primary;
   color: v.$white;
 }
+
+// Tutorial content images
+.tutorial-figure {
+  margin: 1.5rem auto 2rem;
+  text-align: center;
+
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: map.get(v.$font-sizes, 'sm');
+    color: var(--color-text-secondary);
+  }
+}
+
+body.dark-mode .tutorial-figure img {
+  border: 1px solid var(--color-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}

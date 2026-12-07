@@ -5095,3 +5095,27 @@ html {
   margin-bottom: 1rem;
   line-height: 1.2;
 }
+
+/* Tutorial content images */
+.tutorial-figure {
+  margin: 1.5rem auto 2rem;
+  text-align: center;
+}
+.tutorial-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+.tutorial-figure figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+body.dark-mode .tutorial-figure img {
+  border: 1px solid var(--color-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}

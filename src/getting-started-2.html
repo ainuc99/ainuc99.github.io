@@ -4,11 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>云固件镜像添加教程 | 云固件</title>
-    <meta name="description" content="保姆级云固件镜像添加教程，从下载镜像、复制解压到配置 vd.config 的完整步骤。">
-    <meta name="keywords" content="云固件, 添加镜像, 镜像配置, vd.config, menu.config, Windows 11 LTSC">
-
-
+    <title>云固件镜像部署 | 云固件</title>
+    <meta name="description" content="云固件镜像部署教程：下载镜像、复制解压，并通过 vd.config 将镜像加入云固件选择菜单。">
+    <meta name="keywords" content="云固件, 镜像部署, 添加镜像, vd.config, menu.config, Windows 11 LTSC">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/ico-01.png">
@@ -40,12 +38,12 @@
                 <div class="hero-info-content flex-column-center pb-5">
                     <h2 class="text-white heading-hero text-shadow" data-aos="fade-down" data-aos-duration="800"
                         data-aos-delay="100">
-                        云固件镜像添加教程
+                        云固件镜像部署
                     </h2>
 
                     <p class="hero-sub-text text-white text-shadow--strong" data-aos="fade-up" data-aos-duration="600"
                         data-aos-delay="500">
-                        保姆级教程，从下载镜像到写入选择菜单，一步步完成镜像添加。<br />当前页面为第二步：添加云固件镜像。
+                        第二步：安装云固件镜像。<br />把镜像添加到 vd.config，重启即可在云固件菜单中选择。
                     </p>
                 </div>
 
@@ -53,11 +51,11 @@
                     <div class="cta-buttons d-flex gap-4">
                         <a href="getting-started-1.html" class="btn btn-secondary" data-aos="fade-right"
                             data-aos-duration="500" data-aos-delay="900">
-                            ① 制作启动U盘
+                            ① 主程序部署
                         </a>
                         <a href="getting-started-2.html" class="btn btn-primary" data-aos="fade-left"
                             data-aos-duration="500" data-aos-delay="950">
-                            ② 添加云固件镜像
+                            ② 镜像部署
                         </a>
                     </div>
                 </div>
@@ -77,134 +75,181 @@
                     <div class="container">
                         <div class="d-flex gap-4">
                             <!-- Sidebar -->
-                            <aside class="privacy-sidebar" data-aos="fade-right" data-aos-duration="600"
-                                data-aos-delay="100">
+                            <aside class="privacy-sidebar">
                                 <div class="sidebar-sticky">
                                     <h3 class="font-semibold mb-3">目录</h3>
                                     <ul class="sidebar-menu">
-                                        <li><a href="#preparation" class="sidebar-link">准备工作</a></li>
-                                        <li><a href="#copy-image" class="sidebar-link">复制镜像文件夹</a></li>
-                                        <li><a href="#extract-image" class="sidebar-link">解压镜像压缩文件</a></li>
-                                        <li><a href="#config-menu" class="sidebar-link">添加配置文件</a></li>
-                                        <li><a href="#principle" class="sidebar-link">添加配置的原理</a></li>
+                                        <li><a href="#preparation" class="sidebar-link">1. 准备工作</a></li>
+                                        <li><a href="#copy-image" class="sidebar-link">2. 复制镜像文件夹</a></li>
+                                        <li><a href="#extract-image" class="sidebar-link">3. 解压镜像压缩文件</a></li>
+                                        <li><a href="#config-menu" class="sidebar-link">4. 添加配置文件</a></li>
+                                        <li><a href="#principle" class="sidebar-link">5. 添加配置的原理</a></li>
+                                        <li><a href="#summary" class="sidebar-link">6. 总结</a></li>
                                     </ul>
                                 </div>
                             </aside>
 
                             <!-- Main Content -->
-                            <div class="privacy-main" data-aos="fade-left" data-aos-duration="600" data-aos-delay="200">
+                            <div class="privacy-main">
 
                                 <!-- Intro -->
-                                <section id="overview" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="100">
-
-                                    <p class="mb-3">前两天发了如何制作云固件启动U盘的保姆级教程，今天再发一下添加镜像的保姆级教程。</p>
-                                    <div class="info-box" data-aos="zoom-in" data-aos-duration="600"
-                                        data-aos-delay="200">
-                                        <p class="font-semibold">流程概览：</p>
-                                        <p>获取云固件镜像 → 复制镜像文件夹到存储分区 → 解压镜像文件 → 在vd.config中添加一行配置，重启即可在云固件菜单中看到新镜像。</p>
-                                    </div>
+                                <section id="overview" class="privacy-section">
+                                    <p class="mb-3">
+                                        云固件的部署分为两个步骤：第一步是安装云固件主程序，相当于安装“音乐播放器”；第二步是安装云固件镜像，相当于准备“音视频文件”。本篇教程讲解第二步——部署云固件镜像。
+                                    </p>
+                                    <p class="mb-3">前两篇教程分别介绍了云固件的基本原理，以及如何把云固件主程序安装到普通 U
+                                        盘——完成之后即可启动进入云固件主界面。此时主界面上默认只有云固件自制的 PE，本篇教程讲解如何添加云固件镜像；部署完成后，主界面上就会出现对应的镜像选择菜单。
+                                    </p>
                                 </section>
 
                                 <!-- Section 1: Preparation -->
-                                <section id="preparation" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="200">
+                                <section id="preparation" class="privacy-section">
                                     <h2 class="section-title font-bold">1. 准备工作</h2>
-                                    <p class="mb-3">在云固件公众号上找到需要下载的云固件镜像。以下图为例：</p>
-                                    <p class="mb-3">一般镜像都提供了“百度网盘”、“夸克网盘”、“123云盘”这三家网盘的下载二维码。由于云固件都是在公众号上发布文章，所以在微信体系下，扫二维码是最方便的。</p>
-                                </section>
+                                    <p class="mb-3">
+                                        打开上一篇教程中提供的“教程资源”网盘共享，找到“03-镜像”文件夹，其中包含“Windows-11-LTSC-2024”，将其下载到本地硬盘。</p>
 
-                                <!-- Section 1: Preparation (continued) -->
-                                <section id="recognize-qr" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="300">
-                                    <h3 class="subsection-title font-semibold">1.1 在手机上识别二维码</h3>
-                                    <p class="mb-3">在手机上，点击图片，然后按住不放，就会出现“识别图中二维码/小程序码”的菜单，即可选择识别的二维码，识别后自动打开网盘共享地址（百度网盘会打开微信小程序）。</p>
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-101.png" alt="教程资源网盘内容" loading="lazy">
+                                        <figcaption>教程资源网盘内容</figcaption>
+                                    </figure>
 
-                                    <h3 class="subsection-title font-semibold">1.2 在电脑上识别二维码</h3>
-                                    <p class="mb-3">在电脑上，用PC端或者Mac端微信，打开图片，在图片上方工具栏就会出现识别二维码的按钮，点击按键就可选择要识别的二维码，识别后自动打开网盘共享地址（百度网盘会打开微信小程序）。</p>
+                                    <p class="mb-3">另外，也可以在云固件公众号上找到需要下载的云固件镜像。以下图为例：</p>
 
-                                    <h3 class="subsection-title font-semibold">1.3 下载镜像文件夹</h3>
-                                    <p class="mb-3">本例子中识别了中间的夸克网盘。打开网盘后就可以打开APP或者直接在微信中保存镜像文件夹到自己的网盘下。</p>
-                                    <p class="mb-3">本例子也是打开了夸克网盘，其他网盘同理。</p>
-                                    <p class="mb-3">将保存到自己网盘下的“Windows-11-LTSC-2024”文件夹下载到电脑，准备工作完成。</p>
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/003-103.png" alt="公众号镜像下载二维码" loading="lazy">
+                                        <figcaption>公众号镜像下载二维码</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">
+                                        一般镜像都会提供“百度网盘”“夸克网盘”“123云盘”这三家网盘的下载二维码。由于云固件的内容都在公众号上发布，在微信体系下识别二维码是最方便的方式。</p>
+                                    <p class="mb-3">
+                                        在手机上长按图片，在弹出的菜单中选择“识别图中二维码/小程序码”，即可识别对应的二维码，识别后会自动打开网盘共享地址（百度网盘会打开微信小程序）。</p>
+                                    <p class="mb-3">本例识别的是中间的夸克网盘。打开后可以直接在微信中把镜像文件夹保存到自己的网盘（也可以打开 APP 操作）。</p>
+                                    <p class="mb-3">在电脑上，用 PC 端或 Mac
+                                        端微信打开图片，图片上方的工具栏中会出现识别二维码的按钮，点击后即可选择要识别的二维码，识别后同样会自动打开网盘共享地址（百度网盘会打开微信小程序）。</p>
+                                    <p class="mb-3">本例打开了夸克网盘，其他网盘的操作方式相同。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/003-104.png" alt="在网盘中保存镜像文件夹" loading="lazy">
+                                        <figcaption>在网盘中保存镜像文件夹</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">将保存在自己网盘中的“Windows-11-LTSC-2024”文件夹下载到电脑，准备工作完成。</p>
                                 </section>
 
                                 <!-- Section 2: Copy Image Folder -->
-                                <section id="copy-image" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="400">
+                                <section id="copy-image" class="privacy-section">
                                     <h2 class="section-title font-bold">2. 复制镜像文件夹</h2>
-                                    <p class="mb-3">在目标计算机上选择合适的镜像文件存储分区，云固件主程序24989起支持MBR/GPT两种分区表，之前的版本包括24988版本只能支持GPT分区。</p>
-                                    <p class="mb-3">在这台样机上，选择F盘作为镜像存储分区。</p>
-                                    <p class="mb-3">将下载好的镜像文件夹“Windows-11-LTSC-2024”复制到F盘根目录。</p>
+                                    <p class="mb-3">在目标计算机上选择合适的镜像存储分区。24989 及更新版本的主程序同时支持 MBR 和 GPT 两种分区表，更早的版本（包括
+                                        24988）仅支持 GPT 分区。</p>
+                                    <p class="mb-3">在这台样机上，选择 F 盘作为镜像存储分区。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/003-201.png" alt="选择镜像存储分区" loading="lazy">
+                                        <figcaption>选择镜像存储分区</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">将下载好的镜像文件夹“Windows-11-LTSC-2024”复制到 F 盘根目录。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/003-202.png" alt="复制镜像文件夹到 F 盘根目录"
+                                            loading="lazy">
+                                        <figcaption>复制镜像文件夹到 F 盘根目录</figcaption>
+                                    </figure>
                                 </section>
 
                                 <!-- Section 3: Extract Image -->
-                                <section id="extract-image" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="600">
+                                <section id="extract-image" class="privacy-section">
                                     <h2 class="section-title font-bold">3. 解压镜像压缩文件</h2>
                                     <p class="mb-3">打开镜像文件夹。</p>
-                                    <p class="mb-3">一般情况镜像文件夹都至少包括menu配置文件、系统图标文件和镜像压缩文件这三个文件。</p>
-                                    <p class="mb-3">点击镜像压缩文件7z，选择解压缩到当前文件夹。</p>
+                                    <p class="mb-3">通常情况下，镜像文件夹中至少包含 menu 配置文件、系统图标文件和镜像压缩文件这三个文件。</p>
 
-                                    <div class="warning-box" data-aos="zoom-in" data-aos-duration="600"
-                                        data-aos-delay="600">
-                                        <p class="font-semibold">注意：</p>
-                                        <p>由7z解压得到的vhdx文件，两个文件要在同一个文件夹下，注意不能再有嵌套文件夹。</p>
-                                    </div>
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/003-301.png" alt="镜像文件夹内容" loading="lazy">
+                                        <figcaption>镜像文件夹内容</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">选中镜像压缩文件（.7z），解压到当前文件夹。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/003-302.png" alt="解压镜像压缩文件" loading="lazy">
+                                        <figcaption>解压镜像压缩文件</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">7z 解压后会得到 vhdx 文件，它应与 menu 配置文件等位于同一个文件夹中，不要再出现嵌套的文件夹。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/003-303.png" alt="解压后的文件" loading="lazy">
+                                        <figcaption>解压后的文件</figcaption>
+                                    </figure>
                                 </section>
 
                                 <!-- Section 4: Config Menu -->
-                                <section id="config-menu" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="700">
+                                <section id="config-menu" class="privacy-section">
                                     <h2 class="section-title font-bold">4. 添加配置文件，导入镜像选择菜单</h2>
-                                    <p class="mb-3">回到F盘根目录，创建或者打开vd.config文件。这个文件可以从主程序下载时获取到，也可以自己用记事本创建。</p>
-                                    <p class="mb-3">添加红色框中间这一行即可。添加完成后存盘退出即可。</p>
-                                </section>
+                                    <p class="mb-3">回到 F 盘根目录，创建或打开 vd.config 文件。该文件可以从主程序整合包中获取，也可以用记事本自行创建；在上面的 F
+                                        盘截图中已经可以看到这个文件。</p>
+                                    <p class="mb-3">在文件中添加红框内的这一行即可，保存后退出。</p>
 
-                                <!-- Section 4: Config Menu (continued) -->
-                                <section id="config-menu-done" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="800">
-                                    <h3 class="subsection-title font-semibold">4.1 重启验证</h3>
-                                    <p class="mb-3">至此，镜像“Windows 11 LTSC 2024”就添加完成了。重启计算机，用云固件启动就可以看到这个新添加的镜像选择菜单了。</p>
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/003-401.png" alt="编辑 vd.config"
+                                            loading="lazy">
+                                        <figcaption>编辑 vd.config</figcaption>
+                                    </figure>
 
-                                    <div class="info-box" data-aos="zoom-in" data-aos-duration="600"
-                                        data-aos-delay="800">
-                                        <p class="font-semibold">提示：</p>
-                                        <p>vd.config中的include行就是让云固件找到镜像文件夹的关键，添加时务必与镜像文件夹名称保持一致。</p>
-                                    </div>
+                                    <p class="mb-3">至此，镜像“Windows 11 LTSC 2024”就添加完成。</p>
+                                    <p class="mb-3">重启计算机并通过云固件启动，就能看到新添加的镜像菜单。</p>
                                 </section>
 
                                 <!-- Section 5: Principle -->
-                                <section id="principle" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="900">
+                                <section id="principle" class="privacy-section">
                                     <h2 class="section-title font-bold">5. 添加配置的原理</h2>
-                                    <p class="mb-3">后面再解释一下添加配置是怎么回事。云固件主程序是不知道云固件镜像保存在什么地方的，所以约定了一个方法，在保存镜像的分区根目录下，使用一个vd.config的文本文件作为检测标志。</p>
-                                    <p class="mb-3">云固件主程序启动后，会扫描所有存储分区。如果在当前分区有这个文件，那么就说明这个分区有需要启动的镜像文件；如果没有，那么这个分区可以直接跳过。</p>
+                                    <p class="mb-3">下面再简要说明一下添加配置的原理。云固件主程序并不知道镜像存放在哪里，因此约定了一种标记方法：在保存镜像的分区根目录下，放置一个
+                                        vd.config 文本文件作为检测标志。</p>
+                                    <p class="mb-3">云固件主程序启动后会扫描所有存储分区：如果分区中存在这个文件，就说明该分区存放了需要展示的镜像；如果没有，则直接跳过该分区。</p>
+                                    <p class="mb-3">扫描到 vd.config 后，主程序会进一步解析它的内容。vd.config 中的 include 语句用于引用各镜像自己的
+                                        menu.config 配置文件。</p>
+                                    <p class="mb-3">由于 menu.config 位于各自的镜像文件夹中，include 后面的参数实际上就是对应 menu.config
+                                        的“路径和文件名”。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/003-501.png" alt="vd.config 中的 include 配置"
+                                            loading="lazy">
+                                        <figcaption>vd.config 中的 include 配置</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">可以对照“Windows-11-LTSC-2024”看一下：include
+                                        后面的路径正是镜像文件夹的名称，上图红线标出的也是这些文件夹名。</p>
+                                    <p class="mb-3">镜像文件夹支持多级目录，但一般不建议超过两级。</p>
+                                    <p class="mb-3"><em>注意：教程中的截图仅供示意，可能与当前版本略有差异，请以实际界面为准。</em></p>
                                 </section>
 
-                                <!-- Section 5: Principle (continued) -->
-                                <section id="principle-include" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="1000">
-                                    <h3 class="subsection-title font-semibold">5.1 vd.config 与 include 的作用</h3>
-                                    <p class="mb-3">如果扫描到了分区有vd.config文件，那么就会进一步解析vd配置文件。vd配置文件里面都是引用了镜像文件的实际配置文件menu.config，所以大家看到的include语句就是起到这个作用的。</p>
-                                    <p class="mb-3">由于镜像配置文件menu.config都在各自的镜像文件夹下，所以include后面的参数，实际上就是镜像文件夹下menu.config的“路径和文件名”。</p>
+                                <!-- Section 6: Summary -->
+                                <section id="summary" class="privacy-section">
+                                    <h2 class="section-title font-bold">6. 总结</h2>
+                                    <p class="mb-3">至此，云固件入门教程三篇就全部讲解完毕了。本质上，云固件是一个计算机引导程序：它把以 vhd/vhdx
+                                        格式保存的镜像文件模拟为标准磁盘，并引导其中的操作系统启动。由于系统都“装在文件里”，安装、卸载、备份、恢复这些原本复杂且耗时的操作，就变成了简单的文件操作，这是云固件的技术核心。不过，再好的“播放器”也需要优质的“音视频文件”才能发挥作用——云固件镜像才是云固件最大的价值所在。
+                                    </p>
 
-                                    <h3 class="subsection-title font-semibold">5.2 对照镜像文件夹名称</h3>
-                                    <p class="mb-3">大家可以对比“Windows-11-LTSC-2024”，是不是镜像文件夹的名称？对照上面的图片，红线画出来的都是镜像文件夹名称。</p>
-                                    <p class="mb-3">镜像文件夹可以多级目录，但一般不建议超过两级目录。</p>
-
-                                    <div class="warning-box" data-aos="zoom-in" data-aos-duration="600"
-                                        data-aos-delay="1000">
+                                    <div class="warning-box">
                                         <p class="font-semibold">注意：</p>
-                                        <p>测试的计算机要求2015年之后生产的x86_64位架构计算机，要求硬盘使用GPT分区表，其他注意事项，可以参照《快速安装指南》中的要求。</p>
+                                        <p>测试计算机建议为 2015 年之后生产的 x86_64 架构计算机，硬盘建议使用 GPT 分区表；其他注意事项可以参照《快速安装指南》中的要求。</p>
                                     </div>
                                 </section>
 
+                                <!-- Section 7: Further Reading -->
+                                <section id="further-reading" class="privacy-section">
+                                    <h2 class="section-title font-bold">延伸阅读</h2>
+                                    <ul class="privacy-list">
+                                        <li><a href="getting-started-0.html">《云固件入门指南（避坑指南）》</a></li>
+                                        <li><a href="getting-started-1.html">《云固件主程序部署》</a></li>
+                                    </ul>
+                                </section>
+
                                 <!-- Footer Note -->
-                                <div class="privacy-footer" data-aos="fade-up" data-aos-duration="600"
-                                    data-aos-delay="100">
+                                <div class="privacy-footer">
                                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-                                        <p class="text-muted">本页面内容摘自《“保姆级”云固件镜像添加教程》，步骤截图请以公众号原文为准。</p>
+                                        <p class="text-muted">本页面内容摘自《云固件镜像部署》教程，截图可能与当前版本略有差异，请以实际界面为准。</p>
                                     </div>
                                 </div>
                             </div>

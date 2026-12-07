@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>云固件启动U盘制作教程 | 云固件</title>
-    <meta name="description" content="保姆级云固件启动U盘制作教程，使用最新版整合包，按步骤完成分区与文件复制。">
-    <meta name="keywords" content="云固件, 启动U盘, U盘制作, DiskGenius, 整合包, Playground">
+    <title>云固件主程序部署 | 云固件</title>
+    <meta name="description" content="云固件主程序部署教程：准备整合包与制作工具，完成U盘分区与文件复制，并验证启动。">
+    <meta name="keywords" content="云固件, 主程序部署, 启动U盘, DiskGenius, 整合包, U盘分区">
 
 
 
@@ -40,12 +40,12 @@
                 <div class="hero-info-content flex-column-center pb-5">
                     <h2 class="text-white heading-hero text-shadow" data-aos="fade-down" data-aos-duration="800"
                         data-aos-delay="100">
-                        云固件启动U盘制作教程
+                        云固件主程序部署
                     </h2>
 
                     <p class="hero-sub-text text-white text-shadow--strong" data-aos="fade-up" data-aos-duration="600"
                         data-aos-delay="500">
-                        使用最新版整合包，按步骤完成分区和文件复制，制作属于你的云固件启动U盘。<br />当前页面为第一步：制作启动U盘。
+                        第一步：安装云固件主程序，制作启动U盘。<br />完成分区和文件复制，即可用U盘启动云固件。
                     </p>
                 </div>
 
@@ -53,11 +53,11 @@
                     <div class="cta-buttons d-flex gap-4">
                         <a href="getting-started-1.html" class="btn btn-primary" data-aos="fade-right"
                             data-aos-duration="500" data-aos-delay="900">
-                            ① 制作启动U盘
+                            ① 主程序部署
                         </a>
                         <a href="getting-started-2.html" class="btn btn-secondary" data-aos="fade-left"
                             data-aos-duration="500" data-aos-delay="950">
-                            ② 添加云固件镜像
+                            ② 镜像部署
                         </a>
                     </div>
                 </div>
@@ -77,118 +77,243 @@
                     <div class="container">
                         <div class="d-flex gap-4">
                             <!-- Sidebar -->
-                            <aside class="privacy-sidebar" data-aos="fade-right" data-aos-duration="600"
-                                data-aos-delay="100">
+                            <aside class="privacy-sidebar">
                                 <div class="sidebar-sticky">
                                     <h3 class="font-semibold mb-3">目录</h3>
                                     <ul class="sidebar-menu">
-                                        <li><a href="#preparation" class="sidebar-link">准备工作</a></li>
-                                        <li><a href="#partition" class="sidebar-link">第一步：分区</a></li>
-                                        <li><a href="#copy-files" class="sidebar-link">第二步：复制文件</a></li>
+                                        <li><a href="#preparation" class="sidebar-link">1. 准备工作</a></li>
+                                        <li><a href="#partition" class="sidebar-link">2. 第一步：分区</a></li>
+                                        <li><a href="#copy-files" class="sidebar-link">3. 第二步：复制文件</a></li>
+                                        <li><a href="#verify" class="sidebar-link">4. 启动验证</a></li>
+                                        <li><a href="#summary" class="sidebar-link">5. 总结</a></li>
                                     </ul>
                                 </div>
                             </aside>
 
                             <!-- Main Content -->
-                            <div class="privacy-main" data-aos="fade-left" data-aos-duration="600" data-aos-delay="200">
+                            <div class="privacy-main">
 
                                 <!-- Intro -->
-                                <section id="overview" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="100">
-
-                                    <p class="mb-3">云固件启动U盘制作过程其实非常简单，本文逐个步骤说明，也能对得上“保姆级”三个字了。</p>
-                                    <div class="info-box" data-aos="zoom-in" data-aos-duration="600"
-                                        data-aos-delay="200">
-                                        <p class="font-semibold">流程概览：</p>
-                                        <p>准备整合包和演练场 → 为U盘快速分区 → 将整合包文件复制到U盘的ESP分区，重新启动即可用U盘进入云固件主界面。</p>
-                                    </div>
+                                <section id="overview" class="privacy-section">
+                                    <p class="mb-3">
+                                        云固件的部署分为两个步骤：第一步是安装云固件主程序，相当于安装“音乐播放器”；第二步是安装云固件镜像，相当于准备“音视频文件”。本篇教程讲解如何部署云固件主程序。
+                                    </p>
+                                    <p class="mb-3">云固件主程序可以部署在多种存储设备上，包括普通 U 盘、固态 U
+                                        盘、移动硬盘、移动固态硬盘、内置硬盘等；部署在内置硬盘时，还可以选择与硬盘上现有的操作系统共存，或独立占用一块硬盘。再结合云固件镜像的存放位置，云固件的部署便形成了四种模式：外置模式、移动模式、标准模式和混合模式。
+                                    </p>
+                                    <p class="mb-3">本篇与下一篇教程采用外置模式，即云固件主程序部署在 U 盘（普通 U 盘、固态 U 盘）上，云固件镜像部署在内置硬盘上。</p>
+                                    <p class="mb-3"><em>本教程以普通 U 盘为例，实际操作中也可以用固态 U 盘或移动硬盘替代。</em></p>
                                 </section>
 
                                 <!-- Section 1: Preparation -->
-                                <section id="preparation" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="200">
+                                <section id="preparation" class="privacy-section">
                                     <h2 class="section-title font-bold">1. 准备工作</h2>
-                                    <p class="mb-3">开始之前，请准备好以下硬件和软件环境：</p>
+                                    <p class="mb-3">部署工作开始前，请准备以下设备和材料。</p>
                                     <ul class="privacy-list">
-                                        <li>8G以上容量U盘一枚，2.0接口或者3.0接口都可以，推荐3.0接口</li>
-                                        <li>Windows 10/11系统计算机一台</li>
-                                        <li>计算机要有合适的USB接口，能插上U盘（别嫌弃啰嗦，有人会问这样的问题，实属无奈）</li>
-                                        <li>下载整合包和演练场（Playground）</li>
+                                        <li>8GB 及以上容量 U 盘一枚，USB 2.0 或 3.0 接口均可，推荐 3.0 接口；</li>
+                                        <li>运行 Windows 10/11 系统的计算机一台，并有可用的 USB 接口；</li>
+                                        <li>下载整合包和制作工具。</li>
                                     </ul>
-                                    <p class="mb-3">用微信扫上面图片中的二维码，哪个网盘有VIP就选择哪个网盘。没有VIP的，推荐扫码夸克网盘，花个几块钱就可以有1个月VIP。</p>
-                                </section>
 
-                                <!-- Section 1: Preparation (continued) -->
-                                <section id="download-package" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="300">
-                                    <h3 class="subsection-title font-semibold">1.1 下载整合包与演练场</h3>
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/netdisk-1500-200.jpg" alt="教程资源网盘二维码"
+                                            loading="lazy">
+                                        <figcaption>教程资源网盘</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">用微信扫描上方图片中的二维码，按自己的网盘 VIP 情况选择即可（哪个网盘有 VIP 就选哪个）；如果没有
+                                        VIP，推荐使用夸克网盘，花几块钱开通一个月 VIP，下载会更顺畅一些。</p>
+                                    <p class="mb-3">在计算机上可以直接打开网盘链接：</p>
+                                    <ul class="privacy-list">
+                                        <li>百度网盘：<a href="https://pan.baidu.com/s/1yTtuQ_rZ3E9p_puHYLQfpg?pwd=mwvd"
+                                                target="_blank"
+                                                rel="noopener">https://pan.baidu.com/s/1yTtuQ_rZ3E9p_puHYLQfpg?pwd=mwvd</a>（提取码：mwvd）
+                                        </li>
+                                        <li>夸克网盘：<a href="https://pan.quark.cn/s/6bab65f47b9e" target="_blank"
+                                                rel="noopener">https://pan.quark.cn/s/6bab65f47b9e</a></li>
+                                        <li>123云盘：<a href="https://www.123684.com/s/rs6rjv-W0qQA" target="_blank"
+                                                rel="noopener">https://www.123684.com/s/rs6rjv-W0qQA</a> 或 <a
+                                                href="https://www.123912.com/s/rs6rjv-W0qQA" target="_blank"
+                                                rel="noopener">https://www.123912.com/s/rs6rjv-W0qQA</a></li>
+                                        <li>迅雷云盘：<a href="https://pan.xunlei.com/s/VOkMoeiJB36-iaIVxsQIHZgfA1?pwd=4m3h#"
+                                                target="_blank"
+                                                rel="noopener">https://pan.xunlei.com/s/VOkMoeiJB36-iaIVxsQIHZgfA1?pwd=4m3h#</a>
+                                        </li>
+                                    </ul>
                                     <p class="mb-3">以百度网盘为例。</p>
-                                    <ul class="privacy-list">
-                                        <li>将“24989-DualBoot.7z”下载下来</li>
-                                        <li>将整个演练场文件夹“Playground”下载下来</li>
-                                    </ul>
-                                    <p class="mb-3">下载完成后，将整合包和演练场保存在一起，如下图所示。</p>
-                                    <p class="mb-3">整合包的压缩文件，解压到当前文件夹。效果如图所示。</p>
 
-                                    <div class="info-box" data-aos="zoom-in" data-aos-duration="600"
-                                        data-aos-delay="300">
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-101.png" alt="教程资源内容" loading="lazy">
+                                        <figcaption>教程资源内容</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">下载 <code>01-制作工具\DiskGenius.exe</code>。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-102.png" alt="DiskGenius" loading="lazy">
+                                        <figcaption>DiskGenius</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">下载 <code>02-主程序\整合包\26061.7z</code>。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-103.png" alt="整合包" loading="lazy">
+                                        <figcaption>整合包</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">整合包会随主程序更新，文件名中的数字是主程序的 build 版本号：数字越大，版本越新，建议使用最新版本。</p>
+                                    <p class="mb-3">下载完成后，将整合包和制作工具放在同一个文件夹中，如下图所示。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-104.png" alt="整合包和制作工具" loading="lazy">
+                                        <figcaption>整合包和制作工具</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">将整合包的压缩文件解压到当前文件夹，效果如图所示。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-105.png" alt="解压到当前文件夹" loading="lazy">
+                                        <figcaption>解压到当前文件夹</figcaption>
+                                    </figure>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-106.png" alt="整合包内容" loading="lazy">
+                                        <figcaption>整合包内容</figcaption>
+                                    </figure>
+
+                                    <div class="info-box">
                                         <p class="font-semibold">提示：</p>
                                         <p>至此，准备工作完成。</p>
                                     </div>
                                 </section>
 
                                 <!-- Section 2: Partition -->
-                                <section id="partition" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="400">
+                                <section id="partition" class="privacy-section">
                                     <h2 class="section-title font-bold">2. 制作过程第一步：分区</h2>
-                                    <p class="mb-3">插上U盘，对上口，插进去，不要插网线口里面。</p>
-                                    <p class="mb-3">打开Playground文件里面的“DiskGenius.exe”。</p>
-                                    <p class="mb-3">选中插入的U盘，点击菜单上第四个按钮“快速分区”。</p>
-                                    <p class="mb-3">按照上面的设定来修改参数，容量和名称会不同，其他参数不要出现差错。</p>
-                                    <p class="mb-3">没问题，点击下方“确定”按钮，开始执行操作。</p>
-                                    <p class="mb-3">操作完成后，U盘就会出现ESP和MW两个分区。</p>
+                                    <p class="mb-3">插入 U 盘时请对准 USB 接口（注意不要插到网线口中）；如果是双接口 U 盘，插在任一接口上即可。</p>
+                                    <p class="mb-3">打开 <code>01-制作工具</code> 文件夹中的 <code>DiskGenius.exe</code>。</p>
 
-                                    <div class="info-box" data-aos="zoom-in" data-aos-duration="600"
-                                        data-aos-delay="400">
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-201.png" alt="DiskGenius 主界面"
+                                            loading="lazy">
+                                        <figcaption>DiskGenius 主界面</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">选中刚插入的 U 盘，点击菜单栏上的第四个按钮“快速分区”。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-202.png" alt="DiskGenius 快速分区"
+                                            loading="lazy">
+                                        <figcaption>DiskGenius 快速分区</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">请参照截图中的参数进行设置：容量和名称会因 U 盘不同而变化，其余参数建议保持一致。</p>
+                                    <p class="mb-3">确认无误后，点击下方“确定”按钮开始执行。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-203.png" alt="DiskGenius 确认"
+                                            loading="lazy">
+                                        <figcaption>DiskGenius 确认</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">操作完成后，U 盘上会出现 ESP 和 MW 两个分区。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-204.png" alt="DiskGenius 分区结果"
+                                            loading="lazy">
+                                        <figcaption>DiskGenius 分区结果</figcaption>
+                                    </figure>
+
+                                    <div class="info-box">
                                         <p class="font-semibold">提示：</p>
                                         <p>至此，分区操作完成。</p>
                                     </div>
                                 </section>
 
                                 <!-- Section 3: Copy Files -->
-                                <section id="copy-files" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="600">
+                                <section id="copy-files" class="privacy-section">
                                     <h2 class="section-title font-bold">3. 制作过程第二步：复制文件</h2>
-                                    <p class="mb-3">继续上面的操作，选中U盘ESP分区，点击右侧的“浏览文件”。</p>
-                                    <p class="mb-3">将整合包文件夹打开，如图所示效果。</p>
-                                    <p class="mb-3">选中整合包内全部文件，拖拽到DG窗口上。</p>
-                                    <p class="mb-3">复制完成后，会有提示。</p>
+                                    <p class="mb-3">接着上一步操作，选中 U 盘的 ESP 分区，点击右侧的“浏览文件”。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-301.png" alt="ESP 分区浏览文件" loading="lazy">
+                                        <figcaption>ESP 分区浏览文件</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">打开解压后的整合包文件夹，效果如截图所示。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-302.png" alt="ESP 分区和整合包" loading="lazy">
+                                        <figcaption>ESP 分区和整合包</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">选中整合包内的全部文件，拖拽到 DiskGenius 窗口中。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-303.png" alt="拖拽文件到 ESP 分区"
+                                            loading="lazy">
+                                        <figcaption>拖拽文件到 ESP 分区</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">复制完成后，会出现提示。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-304.png" alt="复制文件结果" loading="lazy">
+                                        <figcaption>复制文件结果</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">关闭 DiskGenius。</p>
+                                    <p class="mb-3">至此，云固件主程序就安装完成了。U 盘上的 MW 分区可以自行使用。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-305.png" alt="U 盘上的 MW 分区" loading="lazy">
+                                        <figcaption>U 盘上的 MW 分区</figcaption>
+                                    </figure>
                                 </section>
 
-                                <!-- Section 3: Copy Files (continued) -->
-                                <section id="copy-files-done" class="privacy-section" data-aos="fade-up"
-                                    data-aos-duration="600" data-aos-delay="700">
-                                    <h3 class="subsection-title font-semibold">3.1 完成制作并启动</h3>
-                                    <p class="mb-3">关闭DG。云固件快优整合包制作就结束了，U盘上的MW分区可以自行使用。</p>
-                                    <p class="mb-3">重新启动计算机，选择U盘启动，就可以看到云固件主界面了。</p>
-                                    <p class="mb-3">镜像文件，可以参考105教程进行添加。</p>
+                                <!-- Section 4: Verify -->
+                                <section id="verify" class="privacy-section">
+                                    <h2 class="section-title font-bold">4. 启动验证</h2>
+                                    <p class="mb-3">重新启动计算机。</p>
+                                    <p class="mb-3">如果计算机开启了安全启动（Secure Boot），需要进入 BIOS 关闭安全启动。</p>
+                                    <p class="mb-3"><em>注意：导入云固件的自签名证书后，也可以重新开启安全启动，具体方法可参考相关说明。</em></p>
+                                    <p class="mb-3">根据计算机品牌使用对应的引导快捷键（常见为 F9、F10、F11、F12），选择 U 盘启动，即可看到云固件主界面。</p>
 
-                                    <div class="warning-box" data-aos="zoom-in" data-aos-duration="600"
-                                        data-aos-delay="700">
-                                        <p class="font-semibold">注意：</p>
-                                        <p>测试的计算机要求2015年之后生产的x86_64位架构计算机，要求硬盘使用GPT分区表，其他注意事项可以参照《快速安装指南》中的要求。</p>
-                                    </div>
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-402.png" alt="云固件主界面" loading="lazy">
+                                        <figcaption>云固件主界面</figcaption>
+                                    </figure>
+
+                                    <p class="mb-3">整合包默认包含一个 Windows PE，可以进入 PE 系统体验一下；当后续系统无法启动时，它也可以作为应急启动环境。</p>
+
+                                    <figure class="tutorial-figure">
+                                        <img src="assets/images/tutorials/002-403.png" alt="云固件自制 PE" loading="lazy">
+                                        <figcaption>云固件自制 PE</figcaption>
+                                    </figure>
                                 </section>
 
-                                <!-- 教程正文结束 -->
+                                <!-- Section 5: Summary -->
+                                <section id="summary" class="privacy-section">
+                                    <h2 class="section-title font-bold">5. 总结</h2>
+                                    <p class="mb-3">云固件主程序的安装只有两步：1. 分区；2. 复制。完成这两步，主程序便安装完成了。</p>
+                                    <p class="mb-3"><em>注意：教程中的截图仅供示意，可能与当前版本略有差异，请以实际界面为准。</em></p>
+                                </section>
+
+                                <!-- Section 6: Further Reading -->
+                                <section id="further-reading" class="privacy-section">
+                                    <h2 class="section-title font-bold">延伸阅读</h2>
+                                    <ul class="privacy-list">
+                                        <li><a href="getting-started-0.html">《云固件入门指南（避坑指南）》</a></li>
+                                        <li><a href="getting-started-2.html">《云固件镜像部署》</a></li>
+                                    </ul>
+                                </section>
 
 
 
                                 <!-- Footer Note -->
-                                <div class="privacy-footer" data-aos="fade-up" data-aos-duration="600"
-                                    data-aos-delay="100">
+                                <div class="privacy-footer">
                                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-                                        <p class="text-muted">本页面内容摘自《“保姆级”云固件启动U盘制作教程（使用最新版整合包）》，步骤截图请以公众号原文为准。</p>
+                                        <p class="text-muted">本页面内容摘自《云固件主程序部署》教程，截图可能与当前版本略有差异，请以实际界面为准。</p>
                                     </div>
                                 </div>
                             </div>
