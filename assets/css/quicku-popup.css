@@ -1,0 +1,122 @@
+/* ========================================
+   快优购买二维码弹窗
+   点击或悬浮“查看详情”按钮时显示小程序码图片
+======================================== */
+.quicku-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, visibility 0s linear 0.18s;
+}
+
+.quicku-popup.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.18s ease;
+}
+
+.quicku-popup__panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 14px 14px 12px;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 18px 45px rgba(7, 32, 102, 0.28);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.quicku-popup.is-open .quicku-popup__panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.quicku-popup__title {
+  margin: 0 28px 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+.quicku-popup__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 190px);
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.quicku-popup__hint {
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.quicku-popup__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: #fff;
+  background: rgba(7, 32, 102, 0.72);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.quicku-popup__close:hover {
+  background: #1e88e5;
+  transform: rotate(90deg);
+}
+
+.quicku-popup__close:focus-visible {
+  outline: 2px solid #64b5f6;
+  outline-offset: 2px;
+}
+
+@media (max-width: 575px) {
+  .quicku-popup__panel {
+    width: calc(100vw - 24px);
+    padding: 12px 12px 10px;
+  }
+
+  .quicku-popup__image {
+    max-height: calc(100vh - 180px);
+  }
+
+  .quicku-popup__hint {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quicku-popup,
+  .quicku-popup__panel,
+  .quicku-popup__close {
+    transition: none;
+  }
+}
