@@ -27,6 +27,22 @@
   }
 }
 
+@mixin flex-vendor-direction($direction) {
+  $box-orient: horizontal;
+  $box-direction: normal;
+
+  @if $direction == column or $direction == column-reverse {
+    $box-orient: vertical;
+  }
+
+  @if $direction == row-reverse or $direction == column-reverse {
+    $box-direction: reverse;
+  }
+
+  -webkit-box-orient: $box-orient;
+  -webkit-box-direction: $box-direction;
+}
+
 @mixin flex($direction: row, $justify: flex-start, $align: stretch, $wrap: nowrap) {
   display: -webkit-box;
   display: -webkit-flex;
@@ -34,8 +50,7 @@
   display: -ms-flexbox;
   display: flex;
   
-  -webkit-box-orient: if($direction == column or $direction == column-reverse, vertical, horizontal);
-  -webkit-box-direction: if($direction == row-reverse or $direction == column-reverse, reverse, normal);
+  @include flex-vendor-direction($direction);
   -webkit-flex-direction: $direction;
   -moz-flex-direction: $direction;
   -ms-flex-direction: $direction;
@@ -82,8 +97,7 @@
   display: -ms-inline-flexbox;
   display: inline-flex;
   
-  -webkit-box-orient: if($direction == column or $direction == column-reverse, vertical, horizontal);
-  -webkit-box-direction: if($direction == row-reverse or $direction == column-reverse, reverse, normal);
+  @include flex-vendor-direction($direction);
   -webkit-flex-direction: $direction;
   -moz-flex-direction: $direction;
   -ms-flex-direction: $direction;
@@ -169,8 +183,7 @@
 }
 
 @mixin flex-direction($direction) {
-  -webkit-box-orient: if($direction == column or $direction == column-reverse, vertical, horizontal);
-  -webkit-box-direction: if($direction == row-reverse or $direction == column-reverse, reverse, normal);
+  @include flex-vendor-direction($direction);
   -webkit-flex-direction: $direction;
   -moz-flex-direction: $direction;
   -ms-flex-direction: $direction;
