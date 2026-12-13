@@ -8,11 +8,17 @@
 /css/*.css
 /css/*.min.css
 
-# 忽略 assets/css 下的 Sass 编译产物
-/assets/css/main.css
-/assets/css/main.css.map
-/assets/css/ext.css
-/assets/css/ext.css.map
+# 忽略 assets/css 下的压缩产物
+/assets/css/main.min.css
+/assets/css/main.min.css.map
+/assets/css/ext.min.css
+/assets/css/ext.min.css.map
+/assets/css/aos.min.css
+/assets/css/auto-progress-bar.min.css
+/assets/css/faq-accordion.min.css
+/assets/css/hover3d-effects.min.css
+/assets/css/quicku-popup.min.css
+/assets/css/universal-slider.min.css
 
 # 其他
 /node_modules/
