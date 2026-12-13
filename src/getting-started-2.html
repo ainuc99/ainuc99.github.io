@@ -69,13 +69,13 @@
         <!-- Main Content -->
         <div class="container main-content">
             <!-- Getting Started section -->
-            <div class="privacy-page">
+            <div class="doc-page">
                 <!-- Content Section -->
-                <div class="privacy-content section">
+                <div class="doc-content section">
                     <div class="container">
                         <div class="d-flex gap-4">
                             <!-- Sidebar -->
-                            <aside class="privacy-sidebar">
+                            <aside class="doc-sidebar">
                                 <div class="sidebar-sticky">
                                     <h3 class="font-semibold mb-3">目录</h3>
                                     <ul class="sidebar-menu">
@@ -90,10 +90,10 @@
                             </aside>
 
                             <!-- Main Content -->
-                            <div class="privacy-main">
+                            <div class="doc-main">
 
                                 <!-- Intro -->
-                                <section id="overview" class="privacy-section">
+                                <section id="overview" class="doc-section">
                                     <p class="mb-3">
                                         云固件的部署分为两个步骤：第一步是安装云固件主程序，相当于安装“音乐播放器”；第二步是安装云固件镜像，相当于准备“音视频文件”。本篇教程讲解第二步——部署云固件镜像。
                                     </p>
@@ -103,7 +103,7 @@
                                 </section>
 
                                 <!-- Section 1: Preparation -->
-                                <section id="preparation" class="privacy-section">
+                                <section id="preparation" class="doc-section">
                                     <h2 class="section-title font-bold">1. 准备工作</h2>
                                     <p class="mb-3">
                                         打开上一篇教程中提供的“教程资源”网盘共享，找到“03-镜像”文件夹，其中包含“Windows-11-LTSC-2024”，将其下载到本地硬盘。</p>
@@ -138,7 +138,7 @@
                                 </section>
 
                                 <!-- Section 2: Copy Image Folder -->
-                                <section id="copy-image" class="privacy-section">
+                                <section id="copy-image" class="doc-section">
                                     <h2 class="section-title font-bold">2. 复制镜像文件夹</h2>
                                     <p class="mb-3">在目标计算机上选择合适的镜像存储分区。24989 及更新版本的主程序同时支持 MBR 和 GPT 两种分区表，更早的版本（包括
                                         24988）仅支持 GPT 分区。</p>
@@ -159,7 +159,7 @@
                                 </section>
 
                                 <!-- Section 3: Extract Image -->
-                                <section id="extract-image" class="privacy-section">
+                                <section id="extract-image" class="doc-section">
                                     <h2 class="section-title font-bold">3. 解压镜像压缩文件</h2>
                                     <p class="mb-3">打开镜像文件夹。</p>
                                     <p class="mb-3">通常情况下，镜像文件夹中至少包含 menu 配置文件、系统图标文件和镜像压缩文件这三个文件。</p>
@@ -185,7 +185,7 @@
                                 </section>
 
                                 <!-- Section 4: Config Menu -->
-                                <section id="config-menu" class="privacy-section">
+                                <section id="config-menu" class="doc-section">
                                     <h2 class="section-title font-bold">4. 添加配置文件，导入镜像选择菜单</h2>
                                     <p class="mb-3">回到 F 盘根目录，创建或打开 vd.config 文件。该文件可以从主程序整合包中获取，也可以用记事本自行创建；在上面的 F
                                         盘截图中已经可以看到这个文件。</p>
@@ -202,7 +202,7 @@
                                 </section>
 
                                 <!-- Section 5: Principle -->
-                                <section id="principle" class="privacy-section">
+                                <section id="principle" class="doc-section">
                                     <h2 class="section-title font-bold">5. 添加配置的原理</h2>
                                     <p class="mb-3">下面再简要说明一下添加配置的原理。云固件主程序并不知道镜像存放在哪里，因此约定了一种标记方法：在保存镜像的分区根目录下，放置一个
                                         vd.config 文本文件作为检测标志。</p>
@@ -225,7 +225,7 @@
                                 </section>
 
                                 <!-- Section 6: Summary -->
-                                <section id="summary" class="privacy-section">
+                                <section id="summary" class="doc-section">
                                     <h2 class="section-title font-bold">6. 总结</h2>
                                     <p class="mb-3">至此，云固件入门教程三篇就全部讲解完毕了。本质上，云固件是一个计算机引导程序：它把以 vhd/vhdx
                                         格式保存的镜像文件模拟为标准磁盘，并引导其中的操作系统启动。由于系统都“装在文件里”，安装、卸载、备份、恢复这些原本复杂且耗时的操作，就变成了简单的文件操作，这是云固件的技术核心。不过，再好的“播放器”也需要优质的“音视频文件”才能发挥作用——云固件镜像才是云固件最大的价值所在。
@@ -238,16 +238,16 @@
                                 </section>
 
                                 <!-- Section 7: Further Reading -->
-                                <section id="further-reading" class="privacy-section">
+                                <section id="further-reading" class="doc-section">
                                     <h2 class="section-title font-bold">延伸阅读</h2>
-                                    <ul class="privacy-list">
+                                    <ul class="doc-list">
                                         <li><a href="getting-started-0.html">《云固件入门指南（避坑指南）》</a></li>
                                         <li><a href="getting-started-1.html">《云固件主程序部署》</a></li>
                                     </ul>
                                 </section>
 
                                 <!-- Footer Note -->
-                                <div class="privacy-footer">
+                                <div class="doc-footer">
                                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
                                         <p class="text-muted">本页面内容摘自《云固件镜像部署》教程，截图可能与当前版本略有差异，请以实际界面为准。</p>
                                     </div>

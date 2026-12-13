@@ -2,13 +2,11 @@
 @use '../abstracts/mixins' as mix;
 @use 'sass:map';
 
-// SHARED STYLES FOR LEGAL PAGES (Terms & Conditions, Privacy Policy, etc.)
-.terms-page,
-.privacy-page {
+// SHARED STYLES FOR DOCUMENT/CONTENT PAGES
+.doc-page {
   
   // Header Section
-  .terms-header,
-  .privacy-header {
+  .doc-header {
     padding: map.get(v.$spacers, 8) 0 map.get(v.$spacers, 6);
     position: relative;
     overflow: hidden;
@@ -69,12 +67,10 @@
   }
   
   // Content Section
-  .terms-content,
-  .privacy-content {
+  .doc-content {
     
     // Sidebar
-    .terms-sidebar,
-    .privacy-sidebar {
+    .doc-sidebar {
       width: 280px;
       flex-shrink: 0;
       
@@ -135,8 +131,7 @@
     }
     
     // Main Content
-    .terms-main,
-    .privacy-main {
+    .doc-main {
       flex: 1;
       max-width: 100%;
       
@@ -145,8 +140,7 @@
       }
     }
     
-    .term-section,
-    .privacy-section {
+    .doc-section {
       margin-bottom: map.get(v.$spacers, 8);
       
       &:last-child {
@@ -202,8 +196,7 @@
       }
     }
     
-    .terms-list,
-    .privacy-list {
+    .doc-list {
       margin: map.get(v.$spacers, 3) 0;
       padding-left: map.get(v.$spacers, 4);
       list-style: circle;
@@ -327,8 +320,7 @@
       }
     }
     
-    .terms-footer,
-    .privacy-footer {
+    .doc-footer {
       margin-top: map.get(v.$spacers, 8);
       padding: map.get(v.$spacers, 4) 0;
       border-top: 1px solid v.$light-gray;
@@ -363,8 +355,7 @@ html {
 }
 
 // Active section highlighting (optional JavaScript enhancement)
-.terms-sidebar .sidebar-link.active,
-.privacy-sidebar .sidebar-link.active {
+.doc-sidebar .sidebar-link.active {
   background-color: v.$primary;
   color: v.$white;
 }
