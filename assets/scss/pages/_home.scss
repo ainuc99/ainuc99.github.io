@@ -1253,7 +1253,7 @@ body {
         .blog-card {
           position: relative;
           @include mix.flex(column, stretch, stretch);
-          height: 430px; // Fixed height for consistency
+          height: auto; // Let content determine card height
           background-color: var(--color-surface);
           @include mix.border-radius(v.$border-radius-lg);
           @include mix.box-shadow(var(--box-shadow));
@@ -1295,6 +1295,8 @@ body {
           // Blog post featured image
           .blog-image {
             position: relative;
+            height: 147px; // Preserve current desktop image height
+            flex-shrink: 0;
             overflow: hidden;
 
             .image {
@@ -1332,8 +1334,14 @@ body {
             padding: map.get(v.$spacers, 4);
             @include mix.flex(column, flex-start, stretch);
             gap: map.get(v.$spacers, 2);
-            height: 100%;
+            height: auto;
             flex-grow: 1;
+
+            > :last-child {
+              margin-top: auto;
+              padding-top: map.get(v.$spacers, 3);
+              border-top: 1px solid v.$light-gray;
+            }
           }
 
           // Blog metadata (date, author)
@@ -1381,7 +1389,7 @@ body {
             font-size: map.get(v.$font-sizes, 'sm');
             line-height: 1.6;
             margin-bottom: map.get(v.$spacers, 3);
-            flex-grow: 1;                       // Take remaining space
+            flex-grow: 0;
           }
 
           // Blog post footer with actions and stats
@@ -1428,7 +1436,7 @@ body {
             }
 
             @include mix.respond-to-max('sm') {
-              @include mix.flex(column, flex-start, flex-start);
+              @include mix.flex(row, space-between, center, wrap);
               gap: map.get(v.$spacers, 2);
             }
           }
