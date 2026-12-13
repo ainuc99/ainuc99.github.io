@@ -4,7 +4,10 @@
   "description": "云固件官方网站，分成首页、免费镜像、教程三个栏目。博客文章通过另外的项目自动生成，嵌入为二级目录。",
   "main": "index.js",
   "scripts": {
-    "build": "posthtml src/*.html -o ./",
+    "build:css": "sass assets/scss/main.scss assets/css/main.css && sass assets/scss/ext.scss assets/css/ext.css",
+    "build:html": "posthtml src/*.html -o ./",
+    "build": "npm run build:css && npm run build:html",
+    "watch:css": "sass --watch assets/scss/main.scss:assets/css/main.css assets/scss/ext.scss:assets/css/ext.css",
     "watch": "posthtml src/*.html -o ./ -w"
   },
   "repository": {
@@ -22,6 +25,7 @@
   "devDependencies": {
     "posthtml": "^0.16.7",
     "posthtml-cli": "^0.10.0",
-    "posthtml-include": "^2.0.1"
+    "posthtml-include": "^2.0.1",
+    "sass": "^1.109.0"
   }
 }
