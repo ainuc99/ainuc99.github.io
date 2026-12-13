@@ -165,9 +165,9 @@
 
       // Card title
       .content-card-title {
-        font-size: map.get(v.$font-sizes, 'lg');
+        font-size: map.get(v.$font-sizes, 'xl');
         font-weight: map.get(v.$font-weights, 'semibold');
-        line-height: 1.4;
+        line-height: 1.2;
         margin-bottom: map.get(v.$spacers, 2);
         @include mix.transition(v.$transition-base);
 
@@ -178,7 +178,7 @@
 
       // Card excerpt
       .content-card-excerpt {
-        font-size: map.get(v.$font-sizes, 'sm');
+        font-size: map.get(v.$font-sizes, 'base');
         line-height: 1.6;
         margin-bottom: map.get(v.$spacers, 3);
         flex-grow: 0;
@@ -243,10 +243,6 @@
 
         .content-card-body {
           padding: map.get(v.$spacers, 3);
-        }
-
-        .content-card-title {
-          font-size: map.get(v.$font-sizes, 'base');
         }
       }
     }
