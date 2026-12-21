@@ -117,6 +117,7 @@
 
             bindCardClicks();
             bindPagination();
+            ensureFooterVisible();
         } catch (err) {
             elContent.innerHTML = `
                 <div class="empty-state">
@@ -208,6 +209,13 @@
                 }
             });
         });
+    }
+
+    // AOS 只在初始化/窗口滚动时计算元素触发点，翻页后内容高度变化、
+    // 最后一页卡片少导致页面变矮时，footer 会停在 opacity:0（aos-init）。
+    // 这里在列表渲染后把 footer 的 AOS 元素强制置为已入场，保证始终可见。
+    function ensureFooterVisible() {
+        $$('footer [data-aos]').forEach(el => el.classList.add('aos-animate'));
     }
 
     // 网盘厂商 → version.html 使用的 png 图标文件与中文名
@@ -439,6 +447,7 @@
 
             elContent.innerHTML = entries.map(entry => renderCard(entry)).join('');
             bindCardClicks();
+            ensureFooterVisible();
         } catch (err) {
             elContent.innerHTML = `
                 <div class="empty-state">

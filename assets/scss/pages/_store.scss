@@ -707,3 +707,17 @@
   15%, 85% { opacity: 1; transform: translateY(0); }
   100% { opacity: 0; transform: translateY(0); }
 }
+
+// ── 镜像商店页 footer 常驻可见 ──
+// 官网 footer 使用 AOS 滚动淡入（once:false / mirror:true），会随滚动反复重算元素状态。
+// 商店为局部渲染：翻页/搜索后内容高度骤变，AOS 位置缓存未更新，
+// 用户继续滚动时 footer 会被重新置回 opacity:0（aos-init），看起来"消失"。
+// 商店 footer 是静态内容，任何视图下都应显示，这里用 CSS 彻底脱离 AOS 控制，
+// 不依赖 JS 加 class 的时序，保证始终可见。
+.store-footer {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+}
