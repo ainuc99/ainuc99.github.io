@@ -1,0 +1,714 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as mix;
+@use 'sass:map';
+
+// ==========================================================================
+// STORE PAGE — 镜像商店
+// 左侧：搜索 + 标签筛选；右侧：镜像卡片网格
+// 全部使用官网 CSS 变量，自动适配明暗主题
+// ==========================================================================
+.store-page {
+
+  // ── 主体两栏布局：左 sidebar / 右卡片 ──
+  .blog {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+
+    @include mix.respond-to-max('md') {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  // ── 左侧栏：搜索 + 标签 ──
+  .blog-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    // 标签全量展开后侧栏较长，不设 sticky，随页面正常滚动以保证每个标签都能点到
+
+    @include mix.respond-to-max('md') {
+      gap: 1rem;
+    }
+
+    // 不使用外层装饰框：搜索框与标签块直接呈现
+    .sidebar-widget {
+      // 无背景、无边框、无阴影、无内边距
+    }
+
+    // 与镜像卡片标题 .blog-title 保持同一字号
+    .widget-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    // 说明文字：正文大小、官网灰色(#9e9e9e)
+    .widget-desc {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #9e9e9e;
+      margin: 0 0 1rem;
+    }
+
+    // 搜索框
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--color-surface-scase, var(--color-surface));
+      border: 1px solid var(--color-border);
+      border-radius: 0.5rem;
+      padding: 0.25rem 0.5rem 0.25rem 0.9rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+      &:focus-within {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.15);
+      }
+
+      input[type='text'] {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: 0.9rem;
+        padding: 0.5rem 0;
+
+        &::placeholder {
+          color: #9e9e9e; // 官网灰色文字色
+          opacity: 1; // 覆盖浏览器默认 placeholder 半透明
+        }
+      }
+
+      button {
+        flex-shrink: 0;
+        border: none;
+        background: var(--color-primary);
+        color: #fff;
+        width: 34px;
+        height: 34px;
+        border-radius: 0.4rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.3s ease;
+
+        &:hover {
+          background: var(--color-primary-dark);
+        }
+
+        svg {
+          width: 16px;
+          height: 16px;
+          fill: currentColor;
+        }
+      }
+    }
+
+    // 标签列表：流式标签块，多个一行自动换行（类似 demo 的 Tags 效果）
+    .category-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+
+      .category-item {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.4rem 0.75rem;
+        border-radius: 0.4rem;
+        background: var(--color-surface-scase, var(--color-surface));
+        color: var(--color-text-primary);
+        // 小于正文(0.95rem)，参考样式表标签类 .tag/.category-tag 的小字号
+        font-size: 0.8rem;
+        line-height: 1.4;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.25s ease;
+
+        .cat-name {
+          display: inline;
+        }
+
+        .cat-count {
+          margin-left: 0.4rem;
+          font-size: 0.7rem;
+          color: var(--color-text-muted);
+        }
+
+        &:hover {
+          color: var(--color-primary);
+          box-shadow: inset 0 0 0 1px var(--color-primary);
+        }
+
+        &.active {
+          background: var(--color-primary);
+          color: #fff;
+
+          .cat-count {
+            color: rgba(255, 255, 255, 0.85);
+          }
+        }
+      }
+    }
+  }
+
+  // ── 右侧卡片网格 ──
+  // 镜像缩略图原始宽度约 200px，多列使卡片显示宽度接近原图，避免放大失真
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+
+    @include mix.respond-to-max('lg') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include mix.respond-to-max('sm') {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  // ── 单张镜像卡片 ──
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 330px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--box-shadow-lg);
+      border-color: var(--color-primary);
+
+      .blog-image .image {
+        transform: scale(1.05);
+      }
+
+      .read-more {
+        color: var(--color-primary-light);
+
+        svg {
+          transform: translateX(5px);
+        }
+      }
+    }
+
+    .blog-image {
+      position: relative;
+      height: 130px;
+      overflow: hidden;
+      background: var(--color-surface-scase, var(--color-surface));
+
+      .image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-muted);
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+        opacity: 0.85;
+      }
+
+      .blog-category {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 2;
+
+        .category-tag {
+          display: inline-block;
+          background: rgba(0, 0, 0, 0.65);
+          color: #fff;
+          padding: 0.2rem 0.6rem;
+          border-radius: 0.3rem;
+          font-size: 0.7rem;
+          font-weight: 500;
+          letter-spacing: 0.5px;
+          backdrop-filter: blur(4px);
+
+          // 等级角标配色：免费 / VIP / SVIP
+          &.lv-free {
+            background: rgba(38, 166, 154, 0.9); // 青绿
+          }
+          &.lv-vip {
+            background: rgba(230, 150, 20, 0.95); // 金
+          }
+          &.lv-svip {
+            background: rgba(150, 70, 190, 0.95); // 紫
+          }
+        }
+      }
+
+    }
+
+    .blog-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.5rem;
+      padding: 1.25rem 1.35rem 1.35rem;
+    }
+
+    // 与官网教程卡片 .content-card-title 保持一致
+    .blog-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color 0.3s ease;
+    }
+
+    &:hover .blog-title {
+      color: var(--color-primary);
+    }
+
+    // 与官网教程卡片 .content-card-excerpt 保持一致
+    .blog-excerpt {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex-grow: 1;
+      min-height: 3.2em; // 两行 × 1rem × 1.6，与教程卡片正文两行高度一致
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+
+      .card-tag {
+        font-size: 0.7rem;
+        padding: 0.15rem 0.55rem;
+        border-radius: 1rem;
+        background: rgba(30, 136, 229, 0.1);
+        color: var(--color-primary);
+      }
+    }
+
+    .blog-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--color-border);
+
+      // 来源图标 + 推荐星星（图标代替文字，沿用项目 sprite 的 svg-icon mixin）
+      .source-badges {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        // class 直接挂在 <svg> 上（sprite use 方式），mixin svg-icon 生成的是 .x svg，
+        // 用在这里不会命中，所以直接给 svg 元素设置尺寸和颜色
+        .source-icon {
+          width: 16px;
+          height: 16px;
+          fill: currentColor;
+          color: var(--color-text-secondary);
+          flex-shrink: 0;
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: var(--color-primary);
+          }
+        }
+
+        .rec-stars {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.15rem;
+
+          .rec-star {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+            color: #e6a014; // 金色星，hover 深金
+            flex-shrink: 0;
+            transition: color 0.3s ease;
+
+            &:hover {
+              color: #c88a0a;
+            }
+          }
+
+          .rec-count {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #e6a014;
+          }
+        }
+      }
+
+      // 与官网教程卡片的“开始阅读”保持一致
+      .read-more {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        flex-shrink: 0;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-primary);
+        text-decoration: none;
+        transition: color 0.3s ease-in-out;
+
+        svg {
+          width: 16px;
+          height: 16px;
+          fill: currentColor;
+          transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+        }
+
+        &:hover {
+          color: var(--color-primary-light);
+        }
+      }
+    }
+  }
+
+  // ── 加载 / 空状态 ──
+  .loading-state,
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 5rem 1rem;
+    color: var(--color-text-muted);
+
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      margin: 0.25rem 0;
+    }
+
+    a {
+      color: var(--color-primary);
+    }
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 38px;
+    height: 38px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: store-spin 0.8s linear infinite;
+    margin-bottom: 0.75rem;
+  }
+
+  @keyframes store-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  // ── 分页 ──
+  .pagination {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+
+    .page-btn {
+      min-width: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+
+      &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+
+      &.active {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+      }
+    }
+
+    .page-info {
+      color: var(--color-text-muted);
+      padding: 0 0.25rem;
+    }
+  }
+
+  // ── 详情页 ──
+  .detail-page {
+    grid-column: 1 / -1;
+    max-width: 900px;
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.25s ease;
+
+      &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+    }
+
+    .detail-banner {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 1rem;
+      background: var(--color-surface-scase, var(--color-surface));
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-header {
+      margin-bottom: 1.5rem;
+
+      .detail-title {
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin-bottom: 0.5rem;
+
+        @include mix.respond-to-max('sm') {
+          font-size: 1.5rem;
+        }
+      }
+
+      .detail-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: var(--color-text-muted);
+      }
+    }
+
+    .detail-section {
+      margin-bottom: 1.75rem;
+
+      h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--color-text-primary);
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+
+        .card-tag {
+          font-size: 0.75rem;
+          padding: 0.2rem 0.65rem;
+          border-radius: 1rem;
+          background: rgba(30, 136, 229, 0.1);
+          color: var(--color-primary);
+        }
+      }
+
+      .detail-desc {
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: var(--color-text-secondary);
+        white-space: pre-wrap;
+      }
+    }
+
+    .snapshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.75rem;
+
+      .snapshot-item {
+        border-radius: 0.5rem;
+        overflow: hidden;
+        cursor: pointer;
+        aspect-ratio: 16 / 10;
+        transition: transform 0.25s ease;
+
+        &:hover { transform: scale(1.03); }
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+      }
+    }
+
+    .shares-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .share-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.7rem 1rem;
+        background: var(--color-surface-scase, var(--color-surface));
+        border: 1px solid var(--color-border);
+        border-radius: 0.5rem;
+
+        @include mix.respond-to-max('sm') {
+          flex-wrap: wrap;
+        }
+
+        .share-vendor {
+          flex-shrink: 0;
+          width: 60px;
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: var(--color-text-primary);
+        }
+
+        .share-link {
+          flex: 1;
+          min-width: 0;
+          font-size: 0.8rem;
+          color: var(--color-primary);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+
+          @include mix.respond-to-max('sm') {
+            width: 100%;
+            order: 1;
+          }
+        }
+
+        .share-code {
+          flex-shrink: 0;
+          font-size: 0.78rem;
+          padding: 0.2rem 0.6rem;
+          border-radius: 0.35rem;
+          background: rgba(30, 136, 229, 0.1);
+          color: var(--color-primary);
+          cursor: pointer;
+
+          &.empty {
+            opacity: 0.45;
+            cursor: default;
+          }
+        }
+
+        .share-btn-copy {
+          flex-shrink: 0;
+          padding: 0.35rem 0.75rem;
+          border: none;
+          border-radius: 0.35rem;
+          background: var(--color-primary);
+          color: #fff;
+          font-size: 0.78rem;
+          cursor: pointer;
+          transition: background 0.25s ease;
+
+          &:hover { background: var(--color-primary-dark); }
+        }
+      }
+    }
+
+    .reference-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+
+      .reference-link {
+        padding: 0.4rem 0.85rem;
+        border-radius: 0.5rem;
+        background: var(--color-surface-scase, var(--color-surface));
+        border: 1px solid var(--color-border);
+        font-size: 0.85rem;
+        color: var(--color-primary);
+
+        &:hover {
+          border-color: var(--color-primary);
+        }
+      }
+    }
+  }
+
+}
+
+// ── Toast 提示（容器挂在 body 上，故用全局作用域） ──
+.toast-container {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: none;
+
+  .toast {
+    padding: 0.6rem 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    font-size: 0.9rem;
+    box-shadow: var(--box-shadow-lg);
+    animation: store-toast 2s ease;
+    pointer-events: auto;
+  }
+}
+
+@keyframes store-toast {
+  0% { opacity: 0; transform: translateY(16px); }
+  15%, 85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
