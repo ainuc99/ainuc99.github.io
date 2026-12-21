@@ -482,55 +482,158 @@
     grid-column: 1 / -1;
     max-width: 900px;
 
+    // 沿用官网 .btn .btn-secondary 的配色质感，收紧内边距避免留白过多
     .btn-back {
-      display: inline-flex;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    // 镜像抬头：64x64 icon + 右侧标题/概要两行
+    .detail-hero {
+      display: flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 1rem;
-      border-radius: 0.5rem;
-      border: 1px solid var(--color-border);
-      background: var(--color-surface);
-      color: var(--color-text-secondary);
-      cursor: pointer;
-      font-size: 0.9rem;
-      margin-bottom: 1.5rem;
-      transition: all 0.25s ease;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
 
-      &:hover {
-        border-color: var(--color-primary);
-        color: var(--color-primary);
-      }
-    }
+      .detail-icon {
+        flex-shrink: 0;
+        width: 64px;
+        height: 64px;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        background: var(--color-surface-scase, var(--color-surface));
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
-    .detail-banner {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 1rem;
-      background: var(--color-surface-scase, var(--color-surface));
-      margin-bottom: 1.5rem;
-    }
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
 
-    .detail-header {
-      margin-bottom: 1.5rem;
-
-      .detail-title {
-        font-size: 1.9rem;
-        font-weight: 700;
-        color: var(--color-text-primary);
-        margin-bottom: 0.5rem;
-
-        @include mix.respond-to-max('sm') {
-          font-size: 1.5rem;
+        .icon-placeholder {
+          font-size: 2rem;
         }
       }
 
-      .detail-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
+      .detail-hero-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .detail-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--color-text-primary);
+        margin-bottom: 0.25rem;
+
+        @include mix.respond-to-max('sm') {
+          font-size: 1.25rem;
+        }
+      }
+
+      .detail-brief {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+      }
+    }
+
+    // 当前镜像标签：全部高亮、不可选择
+    .detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+
+      .detail-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.4rem 0.75rem;
+        border-radius: 0.4rem;
+        background: var(--color-primary);
+        color: #fff;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        white-space: nowrap;
+        cursor: default;
+      }
+    }
+
+    // 网盘下载按钮：沿用官网 .btn .btn-secondary，png 图标缩放
+    .detail-downloads {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+
+      .pan-download {
+        gap: 0.4rem;
+        padding: 0.4rem 0.9rem;
         font-size: 0.85rem;
-        color: var(--color-text-muted);
+
+        img {
+          width: 20px;
+          height: 20px;
+          object-fit: contain;
+        }
+      }
+    }
+
+    // 截图区：大图 → 文字 → 卡片
+    .detail-screenshots {
+      margin-bottom: 1.75rem;
+
+      .gallery-main {
+        width: 100%;
+        border-radius: 1rem;
+        overflow: hidden;
+        background: var(--color-surface-scase, var(--color-surface));
+
+        img {
+          width: 100%;
+          height: auto;
+          object-fit: contain;
+          display: block;
+        }
+      }
+
+      .gallery-caption {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--color-text-primary);
+        margin: 0.9rem 0 0.75rem;
+      }
+
+      .gallery-thumbs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 0.75rem;
+
+        .gallery-thumb {
+          border-radius: 0.5rem;
+          overflow: hidden;
+          cursor: pointer;
+          background: var(--color-surface-scase, var(--color-surface));
+          box-shadow: inset 0 0 0 2px transparent;
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+          &:hover { transform: scale(1.03); }
+
+          &.active {
+            box-shadow: inset 0 0 0 3px var(--color-primary);
+          }
+
+          img {
+            width: 100%;
+            height: auto;
+            display: block;
+          }
+        }
       }
     }
 
@@ -546,138 +649,30 @@
         border-bottom: 1px solid var(--color-border);
       }
 
-      .card-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.35rem;
-
-        .card-tag {
-          font-size: 0.75rem;
-          padding: 0.2rem 0.65rem;
-          border-radius: 1rem;
-          background: rgba(30, 136, 229, 0.1);
-          color: var(--color-primary);
-        }
-      }
-
       .detail-desc {
         font-size: 0.95rem;
         line-height: 1.8;
         color: var(--color-text-secondary);
         white-space: pre-wrap;
+        margin-top: 1rem;
       }
     }
 
-    .snapshots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 0.75rem;
-
-      .snapshot-item {
-        border-radius: 0.5rem;
-        overflow: hidden;
-        cursor: pointer;
-        aspect-ratio: 16 / 10;
-        transition: transform 0.25s ease;
-
-        &:hover { transform: scale(1.03); }
-
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-        }
-      }
-    }
-
-    .shares-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-
-      .share-item {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.7rem 1rem;
-        background: var(--color-surface-scase, var(--color-surface));
-        border: 1px solid var(--color-border);
-        border-radius: 0.5rem;
-
-        @include mix.respond-to-max('sm') {
-          flex-wrap: wrap;
-        }
-
-        .share-vendor {
-          flex-shrink: 0;
-          width: 60px;
-          font-size: 0.85rem;
-          font-weight: 600;
-          color: var(--color-text-primary);
-        }
-
-        .share-link {
-          flex: 1;
-          min-width: 0;
-          font-size: 0.8rem;
-          color: var(--color-primary);
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-
-          @include mix.respond-to-max('sm') {
-            width: 100%;
-            order: 1;
-          }
-        }
-
-        .share-code {
-          flex-shrink: 0;
-          font-size: 0.78rem;
-          padding: 0.2rem 0.6rem;
-          border-radius: 0.35rem;
-          background: rgba(30, 136, 229, 0.1);
-          color: var(--color-primary);
-          cursor: pointer;
-
-          &.empty {
-            opacity: 0.45;
-            cursor: default;
-          }
-        }
-
-        .share-btn-copy {
-          flex-shrink: 0;
-          padding: 0.35rem 0.75rem;
-          border: none;
-          border-radius: 0.35rem;
-          background: var(--color-primary);
-          color: #fff;
-          font-size: 0.78rem;
-          cursor: pointer;
-          transition: background 0.25s ease;
-
-          &:hover { background: var(--color-primary-dark); }
-        }
-      }
-    }
-
+    // 参考链接：一行一个，纯链接风格
     .reference-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
 
       .reference-link {
-        padding: 0.4rem 0.85rem;
-        border-radius: 0.5rem;
-        background: var(--color-surface-scase, var(--color-surface));
-        border: 1px solid var(--color-border);
-        font-size: 0.85rem;
+        font-size: 0.9rem;
         color: var(--color-primary);
+        text-decoration: none;
+        word-break: break-all;
 
         &:hover {
-          border-color: var(--color-primary);
+          text-decoration: underline;
         }
       }
     }

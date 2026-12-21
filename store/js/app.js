@@ -210,6 +210,14 @@
         });
     }
 
+    // 网盘厂商 → version.html 使用的 png 图标文件与中文名
+    const PAN_ASSETS = {
+        baidu:   { img: 'baidupan.png', name: '百度网盘' },
+        quark:   { img: 'quark.png',    name: '夸克网盘' },
+        '123pan': { img: '123pan.png',  name: '123云盘' },
+        xunlei:  { img: 'xunlei.png',   name: '迅雷网盘' },
+    };
+
     // ── 渲染：详情页 ──
     async function renderDetail(id) {
         elContent.innerHTML = '<div class="loading-state"><div class="spinner"></div><p>加载中...</p></div>';
@@ -217,108 +225,81 @@
         try {
             const entry = await API.getEntryById(id);
 
-            const bannerSrc = imgUrl(entry.banner) || imgUrl(entry.background) || '';
             const iconSrc = imgUrl(entry.icon) || '';
 
-            const snapsHtml = (entry.snapshots || []).map(s => {
-                const src = imgUrl(s);
-                return src ? `<div class="snapshot-item"><img src="${src}" alt="screenshot" loading="lazy"></div>` : '';
-            }).join('');
+            // 截图：第一张作为大图，其余作为卡片
+            const snapSrcs = (entry.snapshots || []).map(imgUrl).filter(Boolean);
+            const mainSrc = snapSrcs[0] || '';
 
+            // 当前镜像标签：全部高亮、不可选择
+            const tagsHtml = (entry.tags || []).map(t =>
+                `<span class="detail-tag">${escapeHtml(t)}</span>`
+            ).join('');
+
+            // 网盘下载按钮：图标用官网 png（非 svg）
             const sharesHtml = (entry.shares || []).map(sh => {
-                const vendorIcons = { baidu: '☁️', quark: '🪐', '123pan': '📦', xunlei: '⚡' };
-                const icon = vendorIcons[sh.vendor] || '🔗';
-                const codeStr = sh.code
-                    ? `<span class="share-code" data-code="${escapeHtml(sh.code)}">📋 ${escapeHtml(sh.code)}</span>`
-                    : '<span class="share-code empty">无提取码</span>';
-                return `
-                    <div class="share-item">
-                        <span class="share-vendor">${icon} ${escapeHtml(sh.vendor)}</span>
-                        <span class="share-link">${escapeHtml(sh.link)}</span>
-                        ${codeStr}
-                        <button class="share-btn-copy" data-link="${escapeHtml(sh.link)}">复制链接</button>
-                    </div>
-                `;
+                const pan = PAN_ASSETS[sh.vendor];
+                const imgSrc = pan ? `assets/images/icons/${pan.img}` : '';
+                const label = pan ? pan.name : (escapeHtml(sh.vendor) || '网盘');
+                const codeTip = sh.code ? `（提取码：${escapeHtml(sh.code)}）` : '';
+                return `<a class="btn btn-secondary pan-download" href="${escapeHtml(sh.link)}" target="_blank" rel="noopener" title="${label}${codeTip}">${imgSrc ? `<img src="${imgSrc}" alt="${label}" width="24" height="24">` : ''}<span>${label}</span></a>`;
             }).join('');
 
-            const refsHtml = (entry.reference || []).map(r => {
-                return `<a class="reference-link" href="${escapeHtml(r)}" target="_blank" rel="noopener">${escapeHtml(r)}</a>`;
-            }).join('');
+            // 截图卡片
+            const thumbsHtml = snapSrcs.map((src, i) =>
+                `<div class="gallery-thumb${i === 0 ? ' active' : ''}" data-src="${src}"><img src="${src}" alt="截图 ${i + 1}" loading="lazy"></div>`
+            ).join('');
 
+            // 参考链接（一行一个）
+            const refsHtml = (entry.reference || []).map(r =>
+                `<a class="reference-link" href="${escapeHtml(r)}" target="_blank" rel="noopener">${escapeHtml(r)}</a>`
+            ).join('');
             const purchaseHtml = entry.purchase
-                ? `<a class="reference-link" href="${escapeHtml(entry.purchase)}" target="_blank" rel="noopener">🛒 购买链接</a>`
+                ? `<a class="reference-link" href="${escapeHtml(entry.purchase)}" target="_blank" rel="noopener">🛒 ${escapeHtml(entry.purchase)}</a>`
                 : '';
-
-            const tagsHtml = (entry.tags || []).map(t => `<span class="card-tag">${escapeHtml(t)}</span>`).join('');
 
             elContent.innerHTML = `
                 <div class="detail-page">
-                    <button class="btn-back" id="btnBack">← 返回列表</button>
+                    <button class="btn btn-secondary btn-back" id="btnBack">← 返回列表</button>
 
-                    ${bannerSrc ? `<img class="detail-banner" src="${bannerSrc}" alt="${escapeHtml(entry.name)}">` : ''}
-
-                    <div class="detail-header">
-                        <h1 class="detail-title">${escapeHtml(entry.name)}</h1>
-                        <div class="detail-meta">
-                            ${entry.sources ? `<span>来源：${escapeHtml(sourceLabel(entry.sources))}</span>` : ''}
-                            ${entry.createtime ? `<span>创建：${escapeHtml(entry.createtime)}</span>` : ''}
-                            ${entry.recommendation > 0 ? `<span>★ ${entry.recommendation}</span>` : ''}
-                            ${entry.disk ? `<span>💾 ${escapeHtml(entry.disk)}</span>` : ''}
+                    <div class="detail-hero">
+                        <div class="detail-icon">
+                            ${iconSrc ? `<img src="${iconSrc}" alt="${escapeHtml(entry.name)}">` : '<span class="icon-placeholder">🖥️</span>'}
+                        </div>
+                        <div class="detail-hero-info">
+                            <h1 class="detail-title">${escapeHtml(entry.name)}</h1>
+                            <p class="detail-brief">${escapeHtml(entry.brief || entry.desc || '')}</p>
                         </div>
                     </div>
 
-                    ${tagsHtml ? `<div class="detail-section"><h3>标签</h3><div class="card-tags" style="margin-top:4px">${tagsHtml}</div></div>` : ''}
+                    ${tagsHtml ? `<div class="detail-tags">${tagsHtml}</div>` : ''}
 
-                    ${entry.desc ? `
-                    <div class="detail-section">
-                        <h3>简介</h3>
-                        <div class="detail-desc">${escapeHtml(entry.desc)}</div>
+                    ${sharesHtml ? `<div class="detail-downloads">${sharesHtml}</div>` : ''}
+
+                    ${mainSrc ? `
+                    <div class="detail-screenshots">
+                        <div class="gallery-main"><img id="galleryMainImg" src="${mainSrc}" alt="${escapeHtml(entry.name)} 截图"></div>
+                        <div class="gallery-caption">镜像截图</div>
+                        <div class="gallery-thumbs">${thumbsHtml}</div>
                     </div>
                     ` : ''}
 
-                    ${snapsHtml ? `
-                    <div class="detail-section">
-                        <h3>截图预览</h3>
-                        <div class="snapshots-grid">${snapsHtml}</div>
+                    <div class="detail-section detail-info">
+                        <h3>镜像信息</h3>
+                        ${(refsHtml || purchaseHtml) ? `<div class="reference-list">${refsHtml}${purchaseHtml}</div>` : ''}
+                        ${entry.desc ? `<div class="detail-desc">${escapeHtml(entry.desc)}</div>` : ''}
                     </div>
-                    ` : ''}
-
-                    ${sharesHtml ? `
-                    <div class="detail-section">
-                        <h3>下载链接</h3>
-                        <div class="shares-list">${sharesHtml}</div>
-                    </div>
-                    ` : ''}
-
-                    ${(refsHtml || purchaseHtml) ? `
-                    <div class="detail-section">
-                        <h3>相关链接</h3>
-                        <div class="reference-list">${refsHtml}${purchaseHtml}</div>
-                    </div>
-                    ` : ''}
                 </div>
             `;
 
             $('#btnBack')?.addEventListener('click', navigateToList);
 
-            $$('.share-btn-copy').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    copyText(btn.dataset.link);
-                });
-            });
-
-            $$('.share-code:not(.empty)').forEach(el => {
-                el.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    copyText(el.dataset.code);
-                });
-            });
-
-            $$('.snapshot-item').forEach(item => {
-                item.addEventListener('click', () => {
-                    const img = item.querySelector('img');
-                    if (img) window.open(img.src, '_blank');
+            $$('.gallery-thumb').forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    const main = $('#galleryMainImg');
+                    if (main) main.src = thumb.dataset.src;
+                    $$('.gallery-thumb').forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
                 });
             });
 
