@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭用户隐藏式系统 | 云固件</title>
+    <meta name="description" content="介绍家庭用户如何用云固件准备不出现在启动菜单中的私密系统环境。">
+    <meta name="keywords" content="云固件, 使用场景, 隐藏系统, 私密环境, menu.config, 混合模式">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/mw.ico">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/aos.min.css">
+    <link rel="stylesheet" href="assets/css/universal-slider.min.css">
+    <link rel="stylesheet" href="assets/css/hover3d-effects.min.css">
+    <link rel="stylesheet" href="assets/css/auto-progress-bar.min.css">
+
+    <!-- General CSS files -->
+    <link rel="stylesheet" href="assets/css/main.min.css">
+    <link rel="stylesheet" href="assets/css/ext.min.css">
+</head>
+
+<body class="body-2">
+    <canvas id="meteorShowerCanvas" class="meteorShowerCanvas"></canvas>
+
+    <!-- Tech Page Loader -->
+    <include src="widgets/page-loader.html"></include>
+
+    <!-- Header -->
+    <include src="widgets/header.html"></include>
+
+    <!-- Hero -->
+    <section class="page-header flex-column-center p-3">
+        <div class="page-header-content">
+            <div class="hero-info pt-7 pb-5">
+                <div class="hero-info-content flex-column-center pb-5">
+                    <h2 class="text-white heading-hero text-shadow" data-aos="fade-down" data-aos-duration="800"
+                        data-aos-delay="100">
+                        家庭用户隐藏式系统
+                    </h2>
+                    <p class="hero-sub-text text-white text-shadow--strong" data-aos="fade-up" data-aos-duration="600"
+                        data-aos-delay="500">
+                        把私密系统藏进一个文件，开机菜单里看不见它，只有你知道它在。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <div class="main d-flex-center pt-8 pb-8">
+        <div class="container main-content">
+            <div class="doc-page">
+                <div class="doc-content section">
+                    <div class="container">
+                        <div class="d-flex gap-4">
+                            <!-- Sidebar -->
+                            <aside class="doc-sidebar">
+                                <div class="sidebar-sticky">
+                                    <h3 class="font-semibold mb-3">目录</h3>
+                                    <ul class="sidebar-menu">
+                                        <li><a href="#scenario" class="sidebar-link">1. 场景描述</a></li>
+                                        <li><a href="#how-to" class="sidebar-link">2. 怎么做到</a></li>
+                                        <li><a href="#notes" class="sidebar-link">3. 需要注意</a></li>
+                                    </ul>
+                                </div>
+                            </aside>
+
+                            <!-- Main Content -->
+                            <div class="doc-main">
+
+                                <!-- 引言 -->
+                                <section class="doc-section">
+                                    <p class="mb-3">家里那台共用的电脑，有时需要留一个"只在自己手上"的环境：一份私人的工作环境、一套备用的干净系统，或者一个不希望家里其他人看到内容、也不希望被误操作影响的空间。传统做法是在硬盘上再划一个分区装系统，但分区在"此电脑"里看得见，文件也可能被翻到，且普通用户很难把启动项隐藏起来。云固件提供了另一种思路：把系统做成一个文件，藏在大多数人不会去碰的地方，只有在开机菜单里主动选择才会露面。</p>
+                                </section>
+
+                                <!-- Section: 场景描述 -->
+                                <section id="scenario" class="doc-section">
+                                    <h2 class="section-title font-bold">1. 场景描述</h2>
+                                    <p class="mb-3">云固件的系统以虚拟磁盘镜像文件的形式存放，主程序则装在 ESP 分区内——这个分区在 Windows 下通常是不可见的，使用者平时根本不需要知道它的存在。于是"隐藏"天然分成两层：一是系统本体只是一个位于 VDs 分区里的文件，不是能在资源管理器里双击进入的分区；二是开机后是否出现某个系统的入口，完全由配置文件决定。</p>
+                                    <p class="mb-3">配置里有一层关键设计：主入口文件 vd.config 通过 include 语句把各镜像文件夹里的 menu.config 合并成一张总菜单。写进 include 的镜像才会出现在启动菜单上；不写进去，镜像文件仍安静地躺在硬盘上，但菜单里看不到它。对家庭用户来说，这意味着可以准备一套自己的环境，平时不让它出现在选择界面，需要时再把它加入配置——或者反过来，把不需要让别人看到的条目从菜单中移走。</p>
+                                    <p class="mb-3">更进一步，云固件的"混合模式"允许它和家里原有的 Windows 共存：原系统原样保留，云固件只是多出来的一个启动项，两者互不干扰。各个镜像环境之间同样彼此不可见——在 A 环境里看不到 B 环境装了什么软件、有什么数据，这一点在差分出来的工作、游戏、开发等环境中表现得尤为明显。</p>
+                                </section>
+
+                                <!-- Section: 怎么做到 -->
+                                <section id="how-to" class="doc-section">
+                                    <h2 class="section-title font-bold">2. 怎么做到</h2>
+                                    <p class="mb-3">典型做法是：在现有 Windows 上用混合模式安装云固件，把私人环境的镜像放进 VDs 分区，在 menu.config 里写好条目；是否用 include 引入到 vd.config，决定了它是否出现在开机菜单。镜像可以用复制或差分的方式从基础镜像快速得到，用完想撤销，删掉文件和对应配置即可，对原有系统没有任何破坏。</p>
+                                    <p class="mb-3">资料库还提到一项与"隐藏/保护"相关的机制：当某个镜像处于休眠状态时，云固件会记录这一状态，在休眠记录清除前只引导原系统、不提供其他系统的启动入口，以免其他系统启动后破坏尚未保存的休眠数据。这体现了同样的设计取向——由引导层来判断"此刻该让谁出现"。</p>
+                                </section>
+
+                                <!-- Section: 需要注意 -->
+                                <section id="notes" class="doc-section">
+                                    <h2 class="section-title font-bold">3. 需要注意</h2>
+                                    <p class="mb-3">要明确"隐藏"的边界：这是启动菜单层面和存储位置层面的不显眼，并非加密或访问控制。云固件不修改镜像内部的任何配置，也不负责软件授权与数据保密；真正敏感的数据仍需依赖系统自身的账户密码和加密手段。修改 vd.config 一类配置后必须保存并重启才会生效，初次配置建议先在测试镜像上验证，重要数据提前备份。</p>
+                                </section>
+
+                                <!-- 延伸阅读 -->
+                                <section id="further-reading" class="doc-section">
+                                    <h2 class="section-title font-bold">延伸阅读</h2>
+                                    <ul class="doc-list">
+                                        <li><a href="usecase-01.html">《个人单电脑多系统环境》</a></li>
+                                        <li><a href="usecase-02.html">《家庭用户单设备多用户》</a></li>
+                                        <li><a href="usecase-04.html">《快速分发公共镜像与环境管理》</a></li>
+                                        <li><a href="usecase-05.html">《开发与测试环境快速部署》</a></li>
+                                        <li><a href="usecase-06.html">《计算机快速部署与同步》</a></li>
+                                    </ul>
+                                </section>
+
+                                <!-- Footer Note -->
+                                <div class="doc-footer">
+                                    <p class="text-muted">本文文字内容来自云固件文档库，使用前请确认功能与当前版本一致，如有差异请以云固件版本说明为准。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <include src="widgets/footer.html"></include>
+
+    <!-- Scroll to Top Button -->
+    <include src="widgets/scroller.html"></include>
+
+    <!-- JavaScript -->
+    <script src="assets/lib/aos/aos.js"></script>
+    <script src="assets/lib/hover3dBgEffects/hover3d-bg-effects.js"></script>
+    <script src="assets/js/meteor-shower-effect.js"></script>
+    <script src="assets/js/auto-progress-bar.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

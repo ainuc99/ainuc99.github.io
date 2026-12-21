@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开发与测试环境快速部署 | 云固件</title>
+    <meta name="description" content="介绍开发与测试人员如何用云固件差分镜像快速部署和隔离测试环境。">
+    <meta name="keywords" content="云固件, 使用场景, 开发环境, 测试环境, 差分镜像, Hyper-V">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/mw.ico">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/aos.min.css">
+    <link rel="stylesheet" href="assets/css/universal-slider.min.css">
+    <link rel="stylesheet" href="assets/css/hover3d-effects.min.css">
+    <link rel="stylesheet" href="assets/css/auto-progress-bar.min.css">
+
+    <!-- General CSS files -->
+    <link rel="stylesheet" href="assets/css/main.min.css">
+    <link rel="stylesheet" href="assets/css/ext.min.css">
+</head>
+
+<body class="body-2">
+    <canvas id="meteorShowerCanvas" class="meteorShowerCanvas"></canvas>
+
+    <!-- Tech Page Loader -->
+    <include src="widgets/page-loader.html"></include>
+
+    <!-- Header -->
+    <include src="widgets/header.html"></include>
+
+    <!-- Hero -->
+    <section class="page-header flex-column-center p-3">
+        <div class="page-header-content">
+            <div class="hero-info pt-7 pb-5">
+                <div class="hero-info-content flex-column-center pb-5">
+                    <h2 class="text-white heading-hero text-shadow" data-aos="fade-down" data-aos-duration="800"
+                        data-aos-delay="100">
+                        开发与测试环境快速部署
+                    </h2>
+                    <p class="hero-sub-text text-white text-shadow--strong" data-aos="fade-up" data-aos-duration="600"
+                        data-aos-delay="500">
+                        差分出一个干净环境随手重来，测试不再被环境残留拖累。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <div class="main d-flex-center pt-8 pb-8">
+        <div class="container main-content">
+            <div class="doc-page">
+                <div class="doc-content section">
+                    <div class="container">
+                        <div class="d-flex gap-4">
+                            <!-- Sidebar -->
+                            <aside class="doc-sidebar">
+                                <div class="sidebar-sticky">
+                                    <h3 class="font-semibold mb-3">目录</h3>
+                                    <ul class="sidebar-menu">
+                                        <li><a href="#scenario" class="sidebar-link">1. 场景描述</a></li>
+                                        <li><a href="#vm-combo" class="sidebar-link">2. 物理机与虚拟机的组合</a></li>
+                                        <li><a href="#notes" class="sidebar-link">3. 需要注意</a></li>
+                                    </ul>
+                                </div>
+                            </aside>
+
+                            <!-- Main Content -->
+                            <div class="doc-main">
+
+                                <!-- 引言 -->
+                                <section class="doc-section">
+                                    <p class="mb-3">开发和测试工作最怕环境被"污染"：不断安装、升级、卸载各种工具和依赖，系统里留下的残留会引发各种莫名其妙的错误，排查半天最后发现根本不是自己代码的问题。传统做法是重装系统或者靠虚拟机快照，前者代价太大，后者需要额外维护虚拟机环境。云固件用镜像差分给出了一个更轻的解法。</p>
+                                </section>
+
+                                <!-- Section: 场景描述 -->
+                                <section id="scenario" class="doc-section">
+                                    <h2 class="section-title font-bold">1. 场景描述</h2>
+                                    <p class="mb-3">在一台开发机上准备一份基础镜像，再从它差分出 Code（开发）、Work（工作）、Test（测试）等多个子镜像，每个都是相互隔离、彼此看不见的完整环境：开发环境里只放编译器和开发工具，测试环境里只装待测版本，工作环境和娱乐环境各归各。需要验证一个新版本、一套新依赖，或者干脆要一个完全干净的环境，就从父镜像再差分一份；玩坏了、测脏了，删掉子镜像重新差分即可，父镜像一个字节都不会变。这些差分操作如今可以直接在云固件主程序中完成：手动差分在启动过程中即可完成并随即启动镜像，无需借助第三方工具；自动差分则属于专业版授权功能。</p>
+                                    <p class="mb-3">资料库里的演示非常直观：一台 Intel NUC 上，Win10 基础镜像派生出 Game、Work、Code 三个子镜像，菜单里三个选项对应三种用途，进入任何一个都看不到另外两个的内容。作者特别指出，这种差分环境"对于开发、测试的同学尤其有用"——不用再为环境残留消耗时间，火速再造一个干净环境就行。</p>
+                                </section>
+
+                                <!-- Section: 物理机与虚拟机的组合 -->
+                                <section id="vm-combo" class="doc-section">
+                                    <h2 class="section-title font-bold">2. 物理机与虚拟机的组合</h2>
+                                    <p class="mb-3">云固件镜像用的是 VHDx 格式，这恰好是 Hyper-V 虚拟机的默认磁盘格式。同一份镜像既可以被云固件在物理机上启动，获得接近本机的性能；也可以直接导入 Hyper-V 当虚拟硬盘启动，用于隔离测试或批量更新。资料库给出的推荐做法是：需要给镜像打补丁或做大版本更新时，把镜像挂进 Hyper-V，在虚拟机里更新完再交回云固件——更新环境是隔离的，不会碰宿主机的引导配置，也不影响机器上其他系统。</p>
+                                    <p class="mb-3">对于需要多分支测试的场景，还可以交叉使用分层与差分：在同一父镜像上派生出多个测试子镜像，分别装不同版本的驱动或应用；需要快速拿到一批测试环境时，把差分好的子镜像留存一份，用时复制改名即可，不必每次都重新差分。</p>
+                                </section>
+
+                                <!-- Section: 需要注意 -->
+                                <section id="notes" class="doc-section">
+                                    <h2 class="section-title font-bold">3. 需要注意</h2>
+                                    <p class="mb-3">差分目前已支持 Windows、Linux 和 macOS 三大系统；云固件主程序已内置手动差分和自动差分功能，手动差分可在启动过程中直接完成并随即启动镜像，无须再依赖第三方工具，自动差分属于专业版授权功能；若习惯用第三方工具（Diskpart、Hyper-V、Bootice 等）提前做好差分镜像，同样支持。父镜像必须保持只读，配置中的 vdisk 要指向差分链最末的子镜像，否则可能导致整条链报废；若用 Hyper-V 制作差分镜像，记得关闭"检查点"，否则会生成 AVHDX 差分文件而非所需的 VHDx。另外，作为模板分发的镜像要先清理 machine-id、SSH 主机密钥等唯一标识，避免身份冲突。</p>
+                                    <p class="mb-3">对开发团队来说，这套方法的意义不只是省时间：它让"环境"第一次成为可以复制、可以丢弃、可以版本化管理的资源，测试结论也因此更可靠。</p>
+                                </section>
+
+                                <!-- 延伸阅读 -->
+                                <section id="further-reading" class="doc-section">
+                                    <h2 class="section-title font-bold">延伸阅读</h2>
+                                    <ul class="doc-list">
+                                        <li><a href="usecase-01.html">《个人单电脑多系统环境》</a></li>
+                                        <li><a href="usecase-02.html">《家庭用户单设备多用户》</a></li>
+                                        <li><a href="usecase-03.html">《家庭用户隐藏式系统》</a></li>
+                                        <li><a href="usecase-04.html">《快速分发公共镜像与环境管理》</a></li>
+                                        <li><a href="usecase-06.html">《计算机快速部署与同步》</a></li>
+                                    </ul>
+                                </section>
+
+                                <!-- Footer Note -->
+                                <div class="doc-footer">
+                                    <p class="text-muted">本文文字内容来自云固件文档库，使用前请确认功能与当前版本一致，如有差异请以云固件版本说明为准。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <include src="widgets/footer.html"></include>
+
+    <!-- Scroll to Top Button -->
+    <include src="widgets/scroller.html"></include>
+
+    <!-- JavaScript -->
+    <script src="assets/lib/aos/aos.js"></script>
+    <script src="assets/lib/hover3dBgEffects/hover3d-bg-effects.js"></script>
+    <script src="assets/js/meteor-shower-effect.js"></script>
+    <script src="assets/js/auto-progress-bar.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

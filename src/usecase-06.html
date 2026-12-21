@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计算机快速部署与同步 | 云固件</title>
+    <meta name="description" content="介绍企业与教育用户如何用云固件实现计算机的批量快速部署与环境同步。">
+    <meta name="keywords" content="云固件, 使用场景, 批量部署, 环境同步, 随身系统, 备份还原">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/mw.ico">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/aos.min.css">
+    <link rel="stylesheet" href="assets/css/universal-slider.min.css">
+    <link rel="stylesheet" href="assets/css/hover3d-effects.min.css">
+    <link rel="stylesheet" href="assets/css/auto-progress-bar.min.css">
+
+    <!-- General CSS files -->
+    <link rel="stylesheet" href="assets/css/main.min.css">
+    <link rel="stylesheet" href="assets/css/ext.min.css">
+</head>
+
+<body class="body-2">
+    <canvas id="meteorShowerCanvas" class="meteorShowerCanvas"></canvas>
+
+    <!-- Tech Page Loader -->
+    <include src="widgets/page-loader.html"></include>
+
+    <!-- Header -->
+    <include src="widgets/header.html"></include>
+
+    <!-- Hero -->
+    <section class="page-header flex-column-center p-3">
+        <div class="page-header-content">
+            <div class="hero-info pt-7 pb-5">
+                <div class="hero-info-content flex-column-center pb-5">
+                    <h2 class="text-white heading-hero text-shadow" data-aos="fade-down" data-aos-duration="800"
+                        data-aos-delay="100">
+                        计算机快速部署与同步
+                    </h2>
+                    <p class="hero-sub-text text-white text-shadow--strong" data-aos="fade-up" data-aos-duration="600"
+                        data-aos-delay="500">
+                        把装系统变成复制文件，几十台机器也能分分钟部署完成。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <div class="main d-flex-center pt-8 pb-8">
+        <div class="container main-content">
+            <div class="doc-page">
+                <div class="doc-content section">
+                    <div class="container">
+                        <div class="d-flex gap-4">
+                            <!-- Sidebar -->
+                            <aside class="doc-sidebar">
+                                <div class="sidebar-sticky">
+                                    <h3 class="font-semibold mb-3">目录</h3>
+                                    <ul class="sidebar-menu">
+                                        <li><a href="#scenario" class="sidebar-link">1. 场景描述</a></li>
+                                        <li><a href="#sync" class="sidebar-link">2. 同步与随身携带</a></li>
+                                        <li><a href="#notes" class="sidebar-link">3. 需要注意</a></li>
+                                    </ul>
+                                </div>
+                            </aside>
+
+                            <!-- Main Content -->
+                            <div class="doc-main">
+
+                                <!-- 引言 -->
+                                <section class="doc-section">
+                                    <p class="mb-3">机房批量装机、新电脑开箱、办公环境统一配置——这些场景的共同点是机器数量多、要求一致，而且希望以后能统一维护。传统做法是逐台装系统、装驱动、装软件，一台半天，几十台就是几天的工作量。云固件把"装系统"变成"复制文件"，为这类批量部署提供了新路径。</p>
+                                </section>
+
+                                <!-- Section: 场景描述 -->
+                                <section id="scenario" class="doc-section">
+                                    <h2 class="section-title font-bold">1. 场景描述</h2>
+                                    <p class="mb-3">云固件的设计初衷之一，就是把"安装系统"改名为"复制系统"。需要给一台新机器部署环境时，只需三步：下载镜像，解压得到 VHDx 文件，在分区根目录的 vd.config 里加一条 include 引入镜像配置。在 SSD 的高速读写下，一次部署可以在几分钟内完成——官方演示中，Windows 11 专业版从开始到进入桌面约三分钟。批量部署时，这套流程对每台机器都是一样的，管理员可以把常用环境预先做好：财务环境、视频编辑环境、普通办公环境、游戏环境，找到对应的镜像文件即可分分钟完成部署；没有现成镜像的环境，也可以选一个贴近的镜像，再补装缺失的软件、写入配置和数据。</p>
+                                    <p class="mb-3">分层镜像让批量维护更省力。镜像按 L0~L9 分层，L1 是基本安装层、L2 补全驱动、L3 叠加更新、L4 激活，再往上放各用途的软件。底层做一次，所有机器共用；用途差异只在高层差分体现。硬件相关的层级按机型匹配（比如针对某型号 NUC 的镜像），L2 以下的镜像则可以通用于大多数常见硬件。</p>
+                                </section>
+
+                                <!-- Section: 同步与随身携带 -->
+                                <section id="sync" class="doc-section">
+                                    <h2 class="section-title font-bold">2. 同步与随身携带</h2>
+                                    <p class="mb-3">部署之后的"同步"包含两层含义。一是环境跟随人走：把云固件和镜像装到移动存储（固态 U 盘、移动固态硬盘），就成了随身系统——在任何一台支持 UEFI 的电脑上插入并从 USB 启动，进入的都是同一个熟悉的环境，驱动可以让系统自动识别安装。资料库把它形容为居家旅行、移动办公的"必备神器"，本质上类似 Windows To Go，但还能多系统并存、随时差分，避免了在公司和家里之间把镜像文件拷来拷去。</p>
+                                    <p class="mb-3">二是备份与还原同步：镜像本质是文件，备份不再是整盘映像，而是复制一个文件；系统出问题时，用另一套系统（如 PE）启动，把备份文件替换回去即可还原。对主镜像加差分的场景，主镜像只需完整备份一次，之后日常备份差分文件即可，既省空间又高效。配合"云固件助手"，下载、部署、菜单登记都被自动化，管理员的角色从装机工程师变成挑镜像的人。</p>
+                                </section>
+
+                                <!-- Section: 需要注意 -->
+                                <section id="notes" class="doc-section">
+                                    <h2 class="section-title font-bold">3. 需要注意</h2>
+                                    <p class="mb-3">批量部署前要确认硬件兼容性：机器需支持 UEFI，建议 2015 年后的设备；硬盘优先 GPT 分区表；beta 版本曾要求关闭 Secure Boot。镜像层级要与机型匹配，L2 以上不建议跨机型混装；镜像文件和文件夹命名只用字母、数字与连字符，避免中文和特殊字符。最后一句必须说明：镜像商店和云固件都不负责软件授权，批量部署时一份系统能装几台机器，规则与普通安装完全相同，需要单位自行合规处理。</p>
+                                    <p class="mb-3">对企业与教育用户，这套方法真正的价值在于把"每台机器重来一遍"变成"每个镜像准备一次"，让部署成本和后续维护成本都随着规模下降。</p>
+                                </section>
+
+                                <!-- 延伸阅读 -->
+                                <section id="further-reading" class="doc-section">
+                                    <h2 class="section-title font-bold">延伸阅读</h2>
+                                    <ul class="doc-list">
+                                        <li><a href="usecase-01.html">《个人单电脑多系统环境》</a></li>
+                                        <li><a href="usecase-02.html">《家庭用户单设备多用户》</a></li>
+                                        <li><a href="usecase-03.html">《家庭用户隐藏式系统》</a></li>
+                                        <li><a href="usecase-04.html">《快速分发公共镜像与环境管理》</a></li>
+                                        <li><a href="usecase-05.html">《开发与测试环境快速部署》</a></li>
+                                    </ul>
+                                </section>
+
+                                <!-- Footer Note -->
+                                <div class="doc-footer">
+                                    <p class="text-muted">本文文字内容来自云固件文档库，使用前请确认功能与当前版本一致，如有差异请以云固件版本说明为准。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <include src="widgets/footer.html"></include>
+
+    <!-- Scroll to Top Button -->
+    <include src="widgets/scroller.html"></include>
+
+    <!-- JavaScript -->
+    <script src="assets/lib/aos/aos.js"></script>
+    <script src="assets/lib/hover3dBgEffects/hover3d-bg-effects.js"></script>
+    <script src="assets/js/meteor-shower-effect.js"></script>
+    <script src="assets/js/auto-progress-bar.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

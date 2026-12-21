@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人单电脑多系统环境 | 云固件</title>
+    <meta name="description" content="介绍如何在一台电脑上使用云固件同时部署和切换多个操作系统镜像。">
+    <meta name="keywords" content="云固件, 使用场景, 多系统, 虚拟磁盘镜像, Windows, Ubuntu">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/mw.ico">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/aos.min.css">
+    <link rel="stylesheet" href="assets/css/universal-slider.min.css">
+    <link rel="stylesheet" href="assets/css/hover3d-effects.min.css">
+    <link rel="stylesheet" href="assets/css/auto-progress-bar.min.css">
+
+    <!-- General CSS files -->
+    <link rel="stylesheet" href="assets/css/main.min.css">
+    <link rel="stylesheet" href="assets/css/ext.min.css">
+</head>
+
+<body class="body-2">
+    <canvas id="meteorShowerCanvas" class="meteorShowerCanvas"></canvas>
+
+    <!-- Tech Page Loader -->
+    <include src="widgets/page-loader.html"></include>
+
+    <!-- Header -->
+    <include src="widgets/header.html"></include>
+
+    <!-- Hero -->
+    <section class="page-header flex-column-center p-3">
+        <div class="page-header-content">
+            <div class="hero-info pt-7 pb-5">
+                <div class="hero-info-content flex-column-center pb-5">
+                    <h2 class="text-white heading-hero text-shadow" data-aos="fade-down" data-aos-duration="800"
+                        data-aos-delay="100">
+                        个人单电脑多系统环境
+                    </h2>
+                    <p class="hero-sub-text text-white text-shadow--strong" data-aos="fade-up" data-aos-duration="600"
+                        data-aos-delay="500">
+                        一台电脑装多个系统，开机菜单随选随进，互不干扰。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <div class="main d-flex-center pt-8 pb-8">
+        <div class="container main-content">
+            <div class="doc-page">
+                <div class="doc-content section">
+                    <div class="container">
+                        <div class="d-flex gap-4">
+                            <!-- Sidebar -->
+                            <aside class="doc-sidebar">
+                                <div class="sidebar-sticky">
+                                    <h3 class="font-semibold mb-3">目录</h3>
+                                    <ul class="sidebar-menu">
+                                        <li><a href="#scenario" class="sidebar-link">1. 场景描述</a></li>
+                                        <li><a href="#how-to" class="sidebar-link">2. 怎么做到</a></li>
+                                        <li><a href="#notes" class="sidebar-link">3. 需要注意</a></li>
+                                    </ul>
+                                </div>
+                            </aside>
+
+                            <!-- Main Content -->
+                            <div class="doc-main">
+
+                                <!-- 引言 -->
+                                <section class="doc-section">
+                                    <p class="mb-3">一台电脑，想同时用 Windows 和 Ubuntu，或者 Windows 10 与 Windows 11 各留一套——这是个人用户最常见的多系统需求。传统做法是分区、装引导、逐个安装系统，每加一个系统就动一次硬盘分区，装错了还可能把原有环境一起毁掉。云固件把这件事变简单了：系统不再"装"进硬盘分区，而是一个个可以直接启动的虚拟磁盘镜像文件。</p>
+                                </section>
+
+                                <!-- Section: 场景描述 -->
+                                <section id="scenario" class="doc-section">
+                                    <h2 class="section-title font-bold">1. 场景描述</h2>
+                                    <p class="mb-3">云固件（Multiware）是装在机器引导位置的一段 UEFI 程序。开机时它接管控制权，扫描各个存储分区上的配置文件，把登记好的镜像列成一张启动菜单；你选中哪一条，它就把对应的镜像文件虚拟成一块标准硬盘，从里面启动操作系统。一台电脑于是可以同时存放多个系统镜像，需要哪个就启动哪个，彼此互不干扰。</p>
+                                    <p class="mb-3">官方演示中，一台 Intel NUC 上就装了 Windows 10 专业版、Windows 11 专业版和 Ubuntu 22.04 LTS 三个镜像，开机即从菜单选择。使用体验和本机直接安装的系统几乎没有区别：除硬盘走虚拟磁盘外，其余都是物理机本机的性能，在 SSD 上虚拟盘带来的 1%~5% 损耗基本可以忽略。镜像的容量决定系统盘的大小——把虚拟磁盘文件设成 512G，进入系统看到的 C 盘就是 512G，与物理硬盘容量并不绑定。</p>
+                                </section>
+
+                                <!-- Section: 怎么做到 -->
+                                <section id="how-to" class="doc-section">
+                                    <h2 class="section-title font-bold">2. 怎么做到</h2>
+                                    <p class="mb-3">部署的步骤可以浓缩为三件事：下载一个装好系统的成品镜像（常见为 VHDX 格式）放进专门的镜像分区（VDs），解压得到镜像文件，再在配置文件里写一条 menuentry 把它登记进菜单。主入口配置 vd.config 放在 VDs 分区根目录，通过 include 引入各镜像文件夹里的 menu.config，重启后菜单里就多出一个选项。</p>
+                                    <p class="mb-3">想再加一个系统，就复制或差分一份镜像、加一条配置；不想要了，删掉对应条目和文件即可。原系统一点不会被破坏——这正是"加法式"换系统和传统"减法式"重装在心理成本上的根本差别。</p>
+                                </section>
+
+                                <!-- Section: 需要注意 -->
+                                <section id="notes" class="doc-section">
+                                    <h2 class="section-title font-bold">3. 需要注意</h2>
+                                    <p class="mb-3">机器需支持 UEFI（建议 2015 年后的设备），硬盘优先用 GPT 分区表；镜像分区与文件夹命名只使用字母、数字和连字符，避免中文和特殊字符，否则不同系统对文件名的支持差异可能引发识别问题。另外要说清一句公道话：镜像商店和云固件都不负责软件授权，一份 Windows 授权能装几台机器，规则与常规安装完全一样，需要用户自己遵守。</p>
+                                    <p class="mb-3">对只有一个系统、装完三年不动的用户，这套方法价值有限；但对"想在一台机器上装几个系统换着用"的人，它把换系统从一件需要鼓起勇气的大事，变成了和点菜一样容易的小事。</p>
+                                </section>
+
+                                <!-- 延伸阅读 -->
+                                <section id="further-reading" class="doc-section">
+                                    <h2 class="section-title font-bold">延伸阅读</h2>
+                                    <ul class="doc-list">
+                                        <li><a href="usecase-02.html">《家庭用户单设备多用户》</a></li>
+                                        <li><a href="usecase-03.html">《家庭用户隐藏式系统》</a></li>
+                                        <li><a href="usecase-04.html">《快速分发公共镜像与环境管理》</a></li>
+                                        <li><a href="usecase-05.html">《开发与测试环境快速部署》</a></li>
+                                        <li><a href="usecase-06.html">《计算机快速部署与同步》</a></li>
+                                    </ul>
+                                </section>
+
+                                <!-- Footer Note -->
+                                <div class="doc-footer">
+                                    <p class="text-muted">本文文字内容来自云固件文档库，使用前请确认功能与当前版本一致，如有差异请以云固件版本说明为准。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <include src="widgets/footer.html"></include>
+
+    <!-- Scroll to Top Button -->
+    <include src="widgets/scroller.html"></include>
+
+    <!-- JavaScript -->
+    <script src="assets/lib/aos/aos.js"></script>
+    <script src="assets/lib/hover3dBgEffects/hover3d-bg-effects.js"></script>
+    <script src="assets/js/meteor-shower-effect.js"></script>
+    <script src="assets/js/auto-progress-bar.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

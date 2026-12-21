@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快速分发公共镜像与环境管理 | 云固件</title>
+    <meta name="description" content="介绍团队与小组如何借助云固件快速分发公共镜像并统一管理环境。">
+    <meta name="keywords" content="云固件, 使用场景, 镜像分发, 环境管理, 分层镜像, 快优">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/mw.ico">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/aos.min.css">
+    <link rel="stylesheet" href="assets/css/universal-slider.min.css">
+    <link rel="stylesheet" href="assets/css/hover3d-effects.min.css">
+    <link rel="stylesheet" href="assets/css/auto-progress-bar.min.css">
+
+    <!-- General CSS files -->
+    <link rel="stylesheet" href="assets/css/main.min.css">
+    <link rel="stylesheet" href="assets/css/ext.min.css">
+</head>
+
+<body class="body-2">
+    <canvas id="meteorShowerCanvas" class="meteorShowerCanvas"></canvas>
+
+    <!-- Tech Page Loader -->
+    <include src="widgets/page-loader.html"></include>
+
+    <!-- Header -->
+    <include src="widgets/header.html"></include>
+
+    <!-- Hero -->
+    <section class="page-header flex-column-center p-3">
+        <div class="page-header-content">
+            <div class="hero-info pt-7 pb-5">
+                <div class="hero-info-content flex-column-center pb-5">
+                    <h2 class="text-white heading-hero text-shadow" data-aos="fade-down" data-aos-duration="800"
+                        data-aos-delay="100">
+                        快速分发公共镜像与环境管理
+                    </h2>
+                    <p class="hero-sub-text text-white text-shadow--strong" data-aos="fade-up" data-aos-duration="600"
+                        data-aos-delay="500">
+                        把装好的环境打包成一个文件，复制过去开机就能用，一次投入反复复用。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <div class="main d-flex-center pt-8 pb-8">
+        <div class="container main-content">
+            <div class="doc-page">
+                <div class="doc-content section">
+                    <div class="container">
+                        <div class="d-flex gap-4">
+                            <!-- Sidebar -->
+                            <aside class="doc-sidebar">
+                                <div class="sidebar-sticky">
+                                    <h3 class="font-semibold mb-3">目录</h3>
+                                    <ul class="sidebar-menu">
+                                        <li><a href="#scenario" class="sidebar-link">1. 场景描述</a></li>
+                                        <li><a href="#how-to" class="sidebar-link">2. 怎么做到</a></li>
+                                        <li><a href="#notes" class="sidebar-link">3. 需要注意</a></li>
+                                    </ul>
+                                </div>
+                            </aside>
+
+                            <!-- Main Content -->
+                            <div class="doc-main">
+
+                                <!-- 引言 -->
+                                <section class="doc-section">
+                                    <p class="mb-3">对一个团队或小组来说，把一套软件环境装到多台电脑上，是重复而耗时的工作。传统模式里，装机师傅在客户 A 的机器上装系统、装驱动、装软件、调配置一遍，到客户 B 那里又得从头再来一遍——部署能力留在人的脑子里和手上，劳动成果很难复用。云固件想改变的正是这件事：把"需要现场完成的技能"变成"可以简单交付的成果物"。</p>
+                                </section>
+
+                                <!-- Section: 场景描述 -->
+                                <section id="scenario" class="doc-section">
+                                    <h2 class="section-title font-bold">1. 场景描述</h2>
+                                    <p class="mb-3">云固件把操作系统、驱动程序、应用软件、配置信息、用户数据一并打包进一个虚拟磁盘镜像文件。这个镜像是可读可写的完整系统环境，用起来和原先的操作系统没什么区别：可以装 Office/WPS、PhotoShop、VS Code，可以登录账号、同步数据。关键在于，这个"装好的成果"可以被复制、被分发——别人拿到镜像文件，只要放进镜像分区、加一条启动配置，重启就能进入这套环境。</p>
+                                    <p class="mb-3">官方的镜像仓库按常见系统和机型提供分层镜像，仓库里保存镜像说明和配套文件；使用者也可以把自己反复调试好的环境保存成自用镜像，以后部署一步到位。云固件的配置文件采用分层设计：vd.config 作为统一入口只负责 include，各镜像文件夹里的 menu.config 定义具体参数。这套设计把复杂性留在制作者一端，使用者只需复制镜像文件夹、引入一条配置，几乎不用改动任何东西——这正是面向"个人向个人提供资源"的 P2P 分发理念。</p>
+                                </section>
+
+                                <!-- Section: 怎么做到 -->
+                                <section id="how-to" class="doc-section">
+                                    <h2 class="section-title font-bold">2. 怎么做到</h2>
+                                    <p class="mb-3">分发有几种常见路径。其一，从镜像仓库或公众号下载官方镜像，按"下载—解压—加配置"三步部署；其二，使用预置了镜像资源库的云固件快装 U 盘（快优），免去安装主程序和下载镜像的耗时；其三，用 Windows 端的"云固件助手"——它能浏览镜像商店、通过网盘后台下载、把镜像复制到载体分区并自动生成配置、登记进启动菜单，使用者只需挑镜像、等下载、点部署，技术门槛从"会装机"降到"会用 Windows"。</p>
+                                    <p class="mb-3">环境管理同样受益。分层镜像按 L0~L9 组织，高层级包含低层级内容，重复劳动被分隔开；镜像出问题要更新，可以把镜像挂进 Hyper-V，在隔离的虚拟机里打完补丁再交回云固件，不依赖目标硬件，也不影响机器上其他系统。做镜像分发前的一条经验是：作为模板发布前先清理 machine-id、SSH 主机密钥、日志和临时文件，否则所有副本的身份标识完全相同，联网后会冲突。</p>
+                                </section>
+
+                                <!-- Section: 需要注意 -->
+                                <section id="notes" class="doc-section">
+                                    <h2 class="section-title font-bold">3. 需要注意</h2>
+                                    <p class="mb-3">云固件与镜像商店都不负责软件授权，一份系统能装几台机器由用户自己负责；镜像按层级与机型匹配使用，L2 以上层级与硬件相关，不建议跨机型混装；镜像容量较大，分发前要确认目标分区有足够空间。对团队而言，这套方法最实质的价值不只是快——它让一次投入的部署工作可以无限次复用，把配置环境这件事从"手艺"变成了"可交付的成品"。</p>
+                                </section>
+
+                                <!-- 延伸阅读 -->
+                                <section id="further-reading" class="doc-section">
+                                    <h2 class="section-title font-bold">延伸阅读</h2>
+                                    <ul class="doc-list">
+                                        <li><a href="usecase-01.html">《个人单电脑多系统环境》</a></li>
+                                        <li><a href="usecase-02.html">《家庭用户单设备多用户》</a></li>
+                                        <li><a href="usecase-03.html">《家庭用户隐藏式系统》</a></li>
+                                        <li><a href="usecase-05.html">《开发与测试环境快速部署》</a></li>
+                                        <li><a href="usecase-06.html">《计算机快速部署与同步》</a></li>
+                                    </ul>
+                                </section>
+
+                                <!-- Footer Note -->
+                                <div class="doc-footer">
+                                    <p class="text-muted">本文文字内容来自云固件文档库，使用前请确认功能与当前版本一致，如有差异请以云固件版本说明为准。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <include src="widgets/footer.html"></include>
+
+    <!-- Scroll to Top Button -->
+    <include src="widgets/scroller.html"></include>
+
+    <!-- JavaScript -->
+    <script src="assets/lib/aos/aos.js"></script>
+    <script src="assets/lib/hover3dBgEffects/hover3d-bg-effects.js"></script>
+    <script src="assets/js/meteor-shower-effect.js"></script>
+    <script src="assets/js/auto-progress-bar.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭用户单设备多用户 | 云固件</title>
+    <meta name="description" content="介绍家庭用户如何在一台电脑上为每位成员提供相互隔离的独立系统环境。">
+    <meta name="keywords" content="云固件, 使用场景, 家庭用户, 多用户, 差分镜像, 环境隔离">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/mw.ico">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/aos.min.css">
+    <link rel="stylesheet" href="assets/css/universal-slider.min.css">
+    <link rel="stylesheet" href="assets/css/hover3d-effects.min.css">
+    <link rel="stylesheet" href="assets/css/auto-progress-bar.min.css">
+
+    <!-- General CSS files -->
+    <link rel="stylesheet" href="assets/css/main.min.css">
+    <link rel="stylesheet" href="assets/css/ext.min.css">
+</head>
+
+<body class="body-2">
+    <canvas id="meteorShowerCanvas" class="meteorShowerCanvas"></canvas>
+
+    <!-- Tech Page Loader -->
+    <include src="widgets/page-loader.html"></include>
+
+    <!-- Header -->
+    <include src="widgets/header.html"></include>
+
+    <!-- Hero -->
+    <section class="page-header flex-column-center p-3">
+        <div class="page-header-content">
+            <div class="hero-info pt-7 pb-5">
+                <div class="hero-info-content flex-column-center pb-5">
+                    <h2 class="text-white heading-hero text-shadow" data-aos="fade-down" data-aos-duration="800"
+                        data-aos-delay="100">
+                        家庭用户单设备多用户
+                    </h2>
+                    <p class="hero-sub-text text-white text-shadow--strong" data-aos="fade-up" data-aos-duration="600"
+                        data-aos-delay="500">
+                        一台电脑全家共用，每个人的软件与数据彼此隔离、互不可见。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <div class="main d-flex-center pt-8 pb-8">
+        <div class="container main-content">
+            <div class="doc-page">
+                <div class="doc-content section">
+                    <div class="container">
+                        <div class="d-flex gap-4">
+                            <!-- Sidebar -->
+                            <aside class="doc-sidebar">
+                                <div class="sidebar-sticky">
+                                    <h3 class="font-semibold mb-3">目录</h3>
+                                    <ul class="sidebar-menu">
+                                        <li><a href="#scenario" class="sidebar-link">1. 场景描述</a></li>
+                                        <li><a href="#advanced" class="sidebar-link">2. 进阶用法</a></li>
+                                        <li><a href="#notes" class="sidebar-link">3. 需要注意</a></li>
+                                    </ul>
+                                </div>
+                            </aside>
+
+                            <!-- Main Content -->
+                            <div class="doc-main">
+
+                                <!-- 引言 -->
+                                <section class="doc-section">
+                                    <p class="mb-3">家里只有一台电脑，爸爸用它学 Python，妈妈用它做电子表格，孩子用它打游戏。三个人共用一个默认账户，各装各的软件，麻烦迟早会来：孩子在装游戏时删掉了运行库，导致另外两个人的程序打不开；给每人单独建一个 Windows 用户后，孩子又装了盗版游戏中了木马，机器成了肉鸡，连大人的账户一起完蛋。这是资料库里"老王一家"的故事，也是很多家庭的真实缩影。</p>
+                                </section>
+
+                                <!-- Section: 场景描述 -->
+                                <section id="scenario" class="doc-section">
+                                    <h2 class="section-title font-bold">1. 场景描述</h2>
+                                    <p class="mb-3">问题的根源在于：三个用途挤在同一个系统环境里，任何一个人的误操作都可能波及所有人。云固件给出的办法是——还是同一台电脑，但让每个人拥有各自独立、互不可见的系统环境。</p>
+                                    <p class="mb-3">做法是先用一份基础镜像作为父镜像，再通过"差分"派生出 Code、Work、Game 三个子镜像，分别对应开发、办公和游戏。开机时，启动菜单里出现三个选项，每个人选自己的那一项进入自己的系统。工作环境里只有干净的 Windows 和 WPS，游戏环境桌面上只有游戏图标，开发环境里只有开发工具——在任何一个环境里都看不到另外两个环境装了什么。</p>
+                                    <p class="mb-3">差分的关键在于：父镜像保持只读，所有改动只写进自己的子镜像。任意一个环境出了问题——中了木马、软件冲突、系统玩坏——删掉那个子镜像，重新差分一份，立刻得到一个干净环境，另外两个人的数据毫发无损。系统从此变成可以随手重来的东西，而不必再从装系统开始。</p>
+                                </section>
+
+                                <!-- Section: 进阶用法 -->
+                                <section id="advanced" class="doc-section">
+                                    <h2 class="section-title font-bold">2. 进阶用法</h2>
+                                    <p class="mb-3">如果家庭成员的需求更复杂（比如爸爸需要修改过的显卡驱动），可以交叉使用"分层"和"差分"：先在基础镜像上逐层叠加驱动、更新、激活，形成 L1~L4 的主镜像体系；需要特殊驱动的人，可以直接从 L1 层单独差分出一个子镜像，在里面装自己的驱动。分层把重复劳动分隔开，差分把个性需求隔离开，两者组合能覆盖相当复杂的家庭需求。</p>
+                                </section>
+
+                                <!-- Section: 需要注意 -->
+                                <section id="notes" class="doc-section">
+                                    <h2 class="section-title font-bold">3. 需要注意</h2>
+                                    <p class="mb-3">差分目前已支持 Windows、Linux 和 macOS 三大系统；父子镜像要放在同一文件夹下（Windows 跨文件夹差分会出问题）；配置中的 vdisk 参数必须指向差分链最末端的子镜像，写错会导致后续所有子镜像报废；父镜像必须保持只读，不要直接在它上面改动。</p>
+                                    <p class="mb-3">云固件做的事，形象地说，就是把原先"大开间"式的计算机环境隔成了各有用途的独立房间。家里谁把系统玩坏了，都只是自己那间屋子需要打扫，不会连累全家。</p>
+                                </section>
+
+                                <!-- 延伸阅读 -->
+                                <section id="further-reading" class="doc-section">
+                                    <h2 class="section-title font-bold">延伸阅读</h2>
+                                    <ul class="doc-list">
+                                        <li><a href="usecase-01.html">《个人单电脑多系统环境》</a></li>
+                                        <li><a href="usecase-03.html">《家庭用户隐藏式系统》</a></li>
+                                        <li><a href="usecase-04.html">《快速分发公共镜像与环境管理》</a></li>
+                                        <li><a href="usecase-05.html">《开发与测试环境快速部署》</a></li>
+                                        <li><a href="usecase-06.html">《计算机快速部署与同步》</a></li>
+                                    </ul>
+                                </section>
+
+                                <!-- Footer Note -->
+                                <div class="doc-footer">
+                                    <p class="text-muted">本文文字内容来自云固件文档库，使用前请确认功能与当前版本一致，如有差异请以云固件版本说明为准。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <include src="widgets/footer.html"></include>
+
+    <!-- Scroll to Top Button -->
+    <include src="widgets/scroller.html"></include>
+
+    <!-- JavaScript -->
+    <script src="assets/lib/aos/aos.js"></script>
+    <script src="assets/lib/hover3dBgEffects/hover3d-bg-effects.js"></script>
+    <script src="assets/js/meteor-shower-effect.js"></script>
+    <script src="assets/js/auto-progress-bar.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
