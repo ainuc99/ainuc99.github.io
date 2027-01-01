@@ -40,16 +40,16 @@ const API = (() => {
     }
 
     // ── 图片 URL 生成 ──
-    // JSON 中存 64 位 SHA-256 全量 hash
-    // 磁盘上: /image/{hash[0:2]}/{hash[2:4]}/{hash[4:]}.png（后 60 位为文件名）
+    // JSON 中存完整散列文件名：64 位 SHA-256 + 扩展名（png/jpg/jpeg/webp/gif）
+    // 磁盘上: /image/{hash[0:2]}/{hash[2:4]}/{hash[4:]}.{ext}（去掉前 4 位，后 60 位为文件名）
+    const IMAGE_NAME_RE = /^([0-9a-f]{64})\.(png|jpe?g|webp|gif)$/i;
+
     function imageUrl(hash) {
-        if (!hash) return '';
-        const name = hash.replace(/\.png$/i, '');
-        if (name.length < 4) return '';
-        const p1 = name.slice(0, 2);
-        const p2 = name.slice(2, 4);
-        const file = name.slice(4); // 去掉前 4 位目录前缀，取后 60 位
-        return `/image/${p1}/${p2}/${file}.png`;
+        const match = IMAGE_NAME_RE.exec(String(hash || '').trim());
+        if (!match) return '';
+        const stem = match[1].toLowerCase();
+        const ext = match[2].toLowerCase();
+        return `/image/${stem.slice(0, 2)}/${stem.slice(2, 4)}/${stem.slice(4)}.${ext}`;
     }
 
     // ── 通用请求（自动附加 Bearer Token） ──
